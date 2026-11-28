@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yoga Studio | PHYSIQAI</title>
+
+    <style>
+         :root {
+            --bg: #080b09;
+            --panel: #111612;
+            --panel2: #171e19;
+            --line: #28332b;
+            --green: #b7ff63;
+            --text: #f1f5ef;
+            --muted: #9ba69c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+        }
+        
+        button,
+        select {
+            font: inherit;
+        }
+        /* NAVBAR */
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 8%;
+            border-bottom: 1px solid var(--line);
+        }
+        
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+        }
+        
+        .logo span {
+            color: var(--green);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+        
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 14px;
+            transition: .3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--green);
+        }
+        /* HERO */
+        
+        .hero {
+            padding: 115px 10%;
+            min-height: 530px;
+        }
+        
+        .tag,
+        .section-tag {
+            color: var(--green);
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-bottom: 22px;
+        }
+        
+        .tag {
+            display: inline-block;
+            border: 1px solid var(--line);
+            padding: 11px 17px;
+            border-radius: 30px;
+        }
+        
+        .hero h1 {
+            font-size: clamp(40px, 6vw, 72px);
+            line-height: 1.15;
+            margin-bottom: 24px;
+        }
+        
+        .hero h1 span {
+            color: var(--green);
+        }
+        
+        .hero p {
+            color: var(--muted);
+            line-height: 1.8;
+            max-width: 550px;
+            font-size: 16px;
+            margin-bottom: 32px;
+        }
+        
+        .primary-btn {
+            display: inline-block;
+            background: var(--green);
+            color: #080b09;
+            padding: 15px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            transition: .3s;
+        }
+        
+        .primary-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px #b7ff6330;
+        }
+        /* GENERAL SECTIONS */
+        
+        .section {
+            padding: 75px 10%;
+        }
+        
+        .section-title {
+            font-size: 36px;
+            margin-bottom: 14px;
+        }
+        
+        .section-description {
+            color: var(--muted);
+            line-height: 1.8;
+            margin-bottom: 35px;
+            max-width: 650px;
+        }
+        /* GOAL CARDS */
+        
+        .goal-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+        
+        .goal-card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 13px;
+            padding: 25px 20px;
+            cursor: pointer;
+            transition: .3s;
+        }
+        
+        .goal-card:hover,
+        .goal-card.active {
+            border-color: var(--green);
+            background: var(--panel2);
+            transform: translateY(-4px);
+        }
+        
+        .goal-card.active {
+            box-shadow: 0 0 0 1px var(--green);
+        }
+        
+        .goal-icon {
+            font-size: 30px;
+            margin-bottom: 17px;
+        }
+        
+        .goal-card h3 {
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+        
+        .goal-card p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--muted);
+        }
+        /* PLANNER */
+        
+        .planner-box {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 35px;
+            max-width: 800px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            background: var(--panel2);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            color: var(--text);
+            outline: none;
+        }
+        
+        .form-group select:focus {
+            border-color: var(--green);
+        }
+        
+        .generate-btn {
+            width: 100%;
+            background: var(--green);
+            color: #080b09;
+            padding: 16px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .3s;
+        }
+        
+        .generate-btn:hover {
+            opacity: .85;
+        }
+        /* GENERATED ROUTINE */
+        
+        #routineOutput {
+            display: none;
+            margin-top: 35px;
+            border-top: 1px solid var(--line);
+            padding-top: 28px;
+        }
+        
+        .routine-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            background: var(--panel2);
+            padding: 16px;
+            border-radius: 9px;
+            margin-top: 12px;
+        }
+        
+        .routine-item small {
+            color: var(--muted);
+        }
+        
+        .routine-item strong {
+            color: var(--green);
+            font-size: 13px;
+        }
+        
+        .routine-item.done {
+            opacity: .5;
+        }
+        
+        .routine-item.done strong {
+            color: var(--muted);
+        }
+        
+        .start-session {
+            margin-top: 25px;
+            width: 100%;
+        }
+        /* SESSION */
+        
+        .session-box {
+            display: none;
+            margin-top: 30px;
+            padding: 28px;
+            background: #080d09;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+        }
+        
+        .session-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+        
+        .session-top span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+        
+        .session-pose {
+            text-align: center;
+            padding: 30px 10px;
+        }
+        
+        .session-icon {
+            font-size: 65px;
+            margin-bottom: 20px;
+        }
+        
+        .session-pose h3 {
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+        
+        .session-pose p {
+            color: var(--muted);
+            line-height: 1.7;
+            max-width: 500px;
+            margin: auto;
+        }
+        
+        .timer {
+            color: var(--green);
+            font-size: 42px;
+            font-weight: bold;
+            text-align: center;
+            margin: 20px;
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .progress-track {
+            height: 7px;
+            background: var(--panel2);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--green);
+            transition: width .3s;
+        }
+        
+        .session-controls {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        
+        .secondary-btn {
+            padding: 12px 20px;
+            background: var(--panel2);
+            color: var(--text);
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            cursor: pointer;
+        }
+        
+        .secondary-btn:hover {
+            border-color: var(--green);
+        }
+        /* POSE LIBRARY */
+        
+        .pose-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        
+        .pose-card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            padding: 25px;
+            border-radius: 13px;
+            transition: .3s;
+        }
+        
+        .pose-card:hover {
+            border-color: var(--green);
+            transform: translateY(-4px);
+        }
+        
+        .pose-emoji {
+            font-size: 36px;
+            margin-bottom: 18px;
+        }
+        
+        .pose-card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+        
+        .pose-card p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+        
+        .pose-card .benefit {
+            color: var(--green);
+            margin-top: 15px;
+        }
+        
+        .library-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .filter-btn {
+            padding: 10px 17px;
+            border: 1px solid var(--line);
+            background: var(--panel);
+            color: var(--muted);
+            border-radius: 30px;
+            cursor: pointer;
+        }
+        
+        .filter-btn.active,
+        .filter-btn:hover {
+            color: #080b09;
+            background: var(--green);
+            border-color: var(--green);
+        }
+        /* FOOTER */
+        
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 28px 8%;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+        }
+        
+        .notice {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 20px;
+        }
+        /* RESPONSIVE */
+        
+        @media(max-width: 850px) {
+            .goal-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .pose-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media(max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+                padding: 22px 5%;
+            }
+            .nav-links {
+                gap: 14px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero {
+                padding: 80px 7%;
+            }
+            .section {
+                padding: 60px 7%;
+            }
+            .goal-grid,
+            .pose-grid {
+                grid-template-columns: 1fr;
+            }
+            .planner-box {
+                padding: 22px;
+            }
+            .section-title {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">PHYSIQAI<span>.</span></div>
+
+        <div class="nav-links">
+            <a href="index.html">← Home</a>
+            <a href="#planner">Planner</a>
+            <a href="#library">Exercise Library</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+
+    <section class="hero">
+        <div class="tag">MINDFUL MOVEMENT · BETTER LIVING</div>
+
+        <h1>
+            Find your balance.<br>
+            <span>Strengthen your mind.</span>
+        </h1>
+
+        <p>
+            Discover yoga routines designed to improve flexibility, build strength and bring calm into your daily life.
+        </p>
+
+        <a href="#planner" class="primary-btn">
+        Build My Yoga Routine ↗
+    </a>
+    </section>
+
+    <!-- GOALS -->
+
+    <section class="section" id="goals">
+
+        <div class="section-tag">YOUR WELLNESS JOURNEY</div>
+
+        <h2 class="section-title">What is your goal?</h2>
+
+        <p class="section-description">
+            Choose what you want to focus on. PHYSIQAI will use your selection to suggest a suitable yoga routine.
+        </p>
+
+        <div class="goal-grid">
+
+            <div class="goal-card active" data-goal="flexibility">
+                <div class="goal-icon">🤸</div>
+                <h3>Flexibility</h3>
+                <p>Gentle stretches and mobility-focused poses.</p>
+            </div>
+
+            <div class="goal-card" data-goal="relaxation">
+                <div class="goal-icon">🌿</div>
+                <h3>Relaxation</h3>
+                <p>Gentle movement and calming breathing practice.</p>
+            </div>
+
+            <div class="goal-card" data-goal="strength">
+                <div class="goal-icon">💪</div>
+                <h3>Strength & Balance</h3>
+                <p>Build stability and body awareness.</p>
+            </div>
+
+            <div class="goal-card" data-goal="posture">
+                <div class="goal-icon">🧍</div>
+                <h3>Better Posture</h3>
+                <p>Practice alignment and gentle back mobility.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PLANNER -->
+
+    <section class="section" id="planner">
+
+        <div class="section-tag">PERSONALIZED YOGA PLANNER</div>
+
+        <h2 class="section-title">Build Your Routine</h2>
+
+        <p class="section-description">
+            Select your experience and available time. Your routine will be generated automatically.
+        </p>
+
+        <div class="planner-box">
+
+            <div class="form-group">
+                <label for="goalSelect">Your yoga goal</label>
+                <select id="goalSelect">
+                <option value="flexibility">Improve Flexibility</option>
+                <option value="relaxation">Relaxation</option>
+                <option value="strength">Strength & Balance</option>
+                <option value="posture">Improve Posture</option>
+            </select>
+            </div>
+
+            <div class="form-group">
+                <label for="levelSelect">Experience level</label>
+                <select id="levelSelect">
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+            </select>
+            </div>
+
+            <div class="form-group">
+                <label for="durationSelect">Session duration</label>
+                <select id="durationSelect">
+                <option value="10">10 Minutes</option>
+                <option value="20" selected>20 Minutes</option>
+                <option value="30">30 Minutes</option>
+            </select>
+            </div>
+
+            <button class="generate-btn" onclick="generateRoutine()">
+            Generate My Yoga Routine ↗
+        </button>
+
+            <div id="routineOutput">
+
+                <h3 style="margin-bottom:10px">Your Personalized Routine</h3>
+
+                <p id="routineSummary" style="color:var(--muted);font-size:14px;line-height:1.7"></p>
+
+                <div id="routineList"></div>
+
+                <button class="primary-btn start-session" onclick="startSession()">
+                Start Yoga Session ↗
+            </button>
+
+                <div class="session-box" id="sessionBox">
+
+                    <div class="session-top">
+                        <span id="sessionCount">Pose 1 of 5</span>
+                        <span id="sessionLevel">Beginner</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+
+                    <div class="session-pose">
+                        <div class="session-icon" id="sessionIcon">🧘</div>
+                        <h3 id="sessionPose">Mountain Pose</h3>
+                        <p id="sessionInstruction"></p>
+                    </div>
+
+                    <div class="timer" id="timerDisplay">01:00</div>
+
+                    <div style="text-align:center;color:var(--muted);font-size:12px">
+                        Time remaining for this pose
+                    </div>
+
+                    <div class="session-controls" style="margin-top:25px">
+                        <button class="secondary-btn" onclick="toggleTimer()" id="pauseBtn">
+                        Pause
+                    </button>
+
+                        <button class="secondary-btn" onclick="nextPose()">
+                        Next Pose →
+                    </button>
+
+                        <button class="secondary-btn" onclick="resetSession()">
+                        Reset
+                    </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <p class="notice">
+            Practice at a comfortable pace. Use modifications when needed and stop if you experience pain, dizziness or discomfort. Choose a qualified instructor for guidance with unfamiliar poses.
+        </p>
+
+    </section>
+
+    <!-- POSE LIBRARY -->
+
+    <section class="section" id="library">
+
+        <div class="section-tag">EXPLORE & LEARN</div>
+
+        <h2 class="section-title">Yoga Pose Library</h2>
+
+        <p class="section-description">
+            Learn about popular yoga poses, their benefits and how to practice them.
+        </p>
+
+        <div class="library-filters">
+            <button class="filter-btn active" data-filter="all">All Poses</button>
+            <button class="filter-btn" data-filter="standing">Standing</button>
+            <button class="filter-btn" data-filter="seated">Seated</button>
+            <button class="filter-btn" data-filter="floor">Floor</button>
+            <button class="filter-btn" data-filter="relaxation">Relaxation</button>
+        </div>
+
+        <div class="pose-grid" id="poseLibrary"></div>
+
+    </section>
+
+    <footer>
+        © 2026 PHYSIQAI. All rights reserved.
+    </footer>
+
+    <script>
+        /* YOGA POSE DATABASE */
+
+        const poses = [
+
+            {
+                id: "mountain",
+                name: "Mountain Pose",
+                emoji: "🧍",
+                category: "standing",
+                goals: ["flexibility", "strength", "posture"],
+                beginner: 60,
+                intermediate: 60,
+                advanced: 60,
+                instruction: "Stand tall with feet comfortably apart. Relax your shoulders, keep your spine neutral and breathe naturally.",
+                benefit: "Encourages posture awareness and balance."
+            },
+
+            {
+                id: "cat",
+                name: "Cat-Cow Pose",
+                emoji: "🐈",
+                category: "floor",
+                goals: ["flexibility", "relaxation", "posture"],
+                beginner: 75,
+                intermediate: 75,
+                advanced: 75,
+                instruction: "Start on hands and knees. Slowly round your back, then gently lift your chest while keeping the movement comfortable.",
+                benefit: "Encourages gentle spinal mobility."
+            },
+
+            {
+                id: "child",
+                name: "Child's Pose",
+                emoji: "🌿",
+                category: "relaxation",
+                goals: ["relaxation", "flexibility"],
+                beginner: 75,
+                intermediate: 75,
+                advanced: 75,
+                instruction: "Kneel comfortably and gently fold forward. Rest your hands in front of you or beside your body. Use a cushion if needed.",
+                benefit: "A gentle resting position."
+            },
+
+            {
+                id: "warrior",
+                name: "Warrior II",
+                emoji: "⚔️",
+                category: "standing",
+                goals: ["strength", "flexibility"],
+                beginner: 60,
+                intermediate: 75,
+                advanced: 90,
+                instruction: "Step your feet apart, turn one foot outward and bend that knee gently. Extend your arms comfortably and look forward.",
+                benefit: "Practices leg strength and stability."
+            },
+
+            {
+                id: "tree",
+                name: "Tree Pose",
+                emoji: "🌳",
+                category: "standing",
+                goals: ["strength", "posture"],
+                beginner: 45,
+                intermediate: 60,
+                advanced: 75,
+                instruction: "Stand tall and place one foot against your ankle or calf. Keep a wall nearby for support. Avoid placing it on your knee.",
+                benefit: "Develops balance and body awareness."
+            },
+
+            {
+                id: "cobra",
+                name: "Cobra Pose",
+                emoji: "🐍",
+                category: "floor",
+                goals: ["flexibility", "posture"],
+                beginner: 45,
+                intermediate: 60,
+                advanced: 60,
+                instruction: "Lie on your stomach, place your hands near your shoulders and gently lift your chest. Keep the movement small and comfortable.",
+                benefit: "Practices gentle front-body opening."
+            },
+
+            {
+                id: "bridge",
+                name: "Bridge Pose",
+                emoji: "🌉",
+                category: "floor",
+                goals: ["strength", "posture"],
+                beginner: 45,
+                intermediate: 60,
+                advanced: 75,
+                instruction: "Lie on your back with knees bent. Press your feet gently into the floor and lift your hips only as far as comfortable.",
+                benefit: "Practices hip and glute strength."
+            },
+
+            {
+                id: "seated",
+                name: "Seated Forward Fold",
+                emoji: "🧘",
+                category: "seated",
+                goals: ["flexibility", "relaxation"],
+                beginner: 60,
+                intermediate: 75,
+                advanced: 90,
+                instruction: "Sit with your legs comfortably extended. Hinge gently from your hips and reach forward without forcing the stretch.",
+                benefit: "Encourages gentle stretching of the back of the legs."
+            },
+
+            {
+                id: "lunge",
+                name: "Low Lunge",
+                emoji: "🏃",
+                category: "floor",
+                goals: ["flexibility", "strength"],
+                beginner: 45,
+                intermediate: 60,
+                advanced: 75,
+                instruction: "Step one foot forward and lower the opposite knee onto a padded surface. Keep your balance and avoid forcing your hips forward.",
+                benefit: "Practices hip mobility and stability."
+            },
+
+            {
+                id: "butterfly",
+                name: "Butterfly Pose",
+                emoji: "🦋",
+                category: "seated",
+                goals: ["flexibility", "relaxation"],
+                beginner: 60,
+                intermediate: 75,
+                advanced: 90,
+                instruction: "Sit comfortably, bring the soles of your feet together and let your knees relax outward. Keep your back comfortable.",
+                benefit: "Encourages gentle inner-thigh mobility."
+            },
+
+            {
+                id: "corpse",
+                name: "Corpse Pose",
+                emoji: "☁️",
+                category: "relaxation",
+                goals: ["relaxation"],
+                beginner: 90,
+                intermediate: 90,
+                advanced: 90,
+                instruction: "Lie comfortably on your back with arms relaxed. Close your eyes if you wish and breathe naturally.",
+                benefit: "Provides a quiet rest period."
+            },
+
+            {
+                id: "downward",
+                name: "Downward-Facing Dog",
+                emoji: "🐕",
+                category: "standing",
+                goals: ["flexibility", "strength"],
+                beginner: 45,
+                intermediate: 60,
+                advanced: 75,
+                instruction: "Start on hands and knees. Lift your hips gently, keeping knees bent if needed. Avoid forcing your heels toward the floor.",
+                benefit: "Practices whole-body mobility and stability."
+            }
+
+        ];
+
+
+        /* APP STATE */
+
+        let selectedGoal = "flexibility";
+        let currentRoutine = [];
+        let currentIndex = 0;
+        let remainingSeconds = 60;
+        let timerInterval = null;
+        let timerRunning = false;
+        let sessionActive = false;
+
+
+        /* GOAL CARD SELECTION */
+
+        document.querySelectorAll(".goal-card").forEach(card => {
+
+            card.addEventListener("click", () => {
+
+                document.querySelectorAll(".goal-card").forEach(c => {
+                    c.classList.remove("active");
+                });
+
+                card.classList.add("active");
+
+                selectedGoal = card.dataset.goal;
+
+                document.getElementById("goalSelect").value = selectedGoal;
+
+            });
+
+        });
+
+
+        document.getElementById("goalSelect").addEventListener("change", e => {
+
+            selectedGoal = e.target.value;
+
+            document.querySelectorAll(".goal-card").forEach(card => {
+                card.classList.toggle(
+                    "active",
+                    card.dataset.goal === selectedGoal
+                );
+            });
+
+        });
+
+
+        /* GENERATE ROUTINE */
+
+        function generateRoutine() {
+
+            const goal = document.getElementById("goalSelect").value;
+            const level = document.getElementById("levelSelect").value;
+            const duration = Number(document.getElementById("durationSelect").value);
+
+            selectedGoal = goal;
+
+            const matching = poses.filter(p => p.goals.includes(goal));
+
+            const count = duration === 10 ? 5 : duration === 20 ? 8 : 10;
+
+            let chosen = [];
+
+            // Select relevant poses first
+            for (let i = 0; i < count; i++) {
+                chosen.push(matching[i % matching.length]);
+            }
+
+            currentRoutine = chosen.map(p => ({
+                ...p,
+                seconds: p[level]
+            }));
+
+            currentIndex = 0;
+            stopTimer();
+            sessionActive = false;
+
+            document.getElementById("sessionBox").style.display = "none";
+            document.getElementById("routineOutput").style.display = "block";
+
+            const goalNames = {
+                flexibility: "Flexibility",
+                relaxation: "Relaxation",
+                strength: "Strength & Balance",
+                posture: "Posture"
+            };
+
+            document.getElementById("routineSummary").textContent =
+                `${goalNames[goal]} · ${level.charAt(0).toUpperCase()+level.slice(1)} · ${duration} minutes · ${count} poses`;
+
+            renderRoutine();
+
+            document.getElementById("routineOutput").scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        }
+
+
+        /* DISPLAY GENERATED ROUTINE */
+
+        function renderRoutine() {
+
+            const list = document.getElementById("routineList");
+
+            list.innerHTML = "";
+
+            currentRoutine.forEach((pose, index) => {
+
+                const item = document.createElement("div");
+
+                item.className = "routine-item";
+
+                item.innerHTML = `
+            <div>
+                <div style="font-weight:bold;margin-bottom:6px">
+                    ${index+1}. ${pose.name}
+                </div>
+                <small>${pose.benefit}</small>
+            </div>
+            <strong>${Math.round(pose.seconds/60*10)/10} MIN</strong>
+        `;
+
+                list.appendChild(item);
+
+            });
+
+        }
+
+
+        /* START SESSION */
+
+        function startSession() {
+
+            if (currentRoutine.length === 0) return;
+
+            document.getElementById("sessionBox").style.display = "block";
+
+            if (!sessionActive) {
+                currentIndex = 0;
+                sessionActive = true;
+                showPose();
+            }
+
+            document.getElementById("sessionBox").scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+            if (!timerRunning) {
+                startTimer();
+            }
+
+        }
+
+
+        /* SHOW CURRENT POSE */
+
+        function showPose() {
+
+            if (currentIndex >= currentRoutine.length) {
+                finishSession();
+                return;
+            }
+
+            const pose = currentRoutine[currentIndex];
+
+            remainingSeconds = pose.seconds;
+
+            document.getElementById("sessionCount").textContent =
+                `Pose ${currentIndex+1} of ${currentRoutine.length}`;
+
+            document.getElementById("sessionLevel").textContent =
+                document.getElementById("levelSelect").value.toUpperCase();
+
+            document.getElementById("sessionIcon").textContent = pose.emoji;
+
+            document.getElementById("sessionPose").textContent = pose.name;
+
+            document.getElementById("sessionInstruction").textContent =
+                pose.instruction;
+
+            updateTimerDisplay();
+            updateProgress();
+            updateCompletedList();
+
+        }
+
+
+        /* TIMER */
+
+        function startTimer() {
+
+            if (timerRunning) return;
+
+            timerRunning = true;
+
+            document.getElementById("pauseBtn").textContent = "Pause";
+
+            timerInterval = setInterval(() => {
+
+                remainingSeconds--;
+
+                updateTimerDisplay();
+
+                if (remainingSeconds <= 0) {
+                    nextPose();
+                }
+
+            }, 1000);
+
+        }
+
+
+        function stopTimer() {
+
+            clearInterval(timerInterval);
+
+            timerInterval = null;
+            timerRunning = false;
+
+        }
+
+
+        function toggleTimer() {
+
+            if (timerRunning) {
+
+                stopTimer();
+
+                document.getElementById("pauseBtn").textContent = "Resume";
+
+            } else {
+
+                startTimer();
+
+            }
+
+        }
+
+
+        function updateTimerDisplay() {
+
+            const minutes = Math.floor(remainingSeconds / 60);
+            const seconds = remainingSeconds % 60;
+
+            document.getElementById("timerDisplay").textContent =
+                String(minutes).padStart(2, "0") + ":" +
+                String(seconds).padStart(2, "0");
+
+        }
+
+
+        /* NEXT POSE */
+
+        function nextPose() {
+
+            if (!sessionActive) return;
+
+            currentIndex++;
+
+            if (currentIndex >= currentRoutine.length) {
+                finishSession();
+                return;
+            }
+
+            showPose();
+
+        }
+
+
+        function updateProgress() {
+
+            const percent = (currentIndex / currentRoutine.length) * 100;
+
+            document.getElementById("progressFill").style.width =
+                percent + "%";
+
+        }
+
+
+        function updateCompletedList() {
+
+            document.querySelectorAll(".routine-item").forEach((item, index) => {
+
+                item.classList.toggle("done", index < currentIndex);
+
+            });
+
+        }
+
+
+        /* FINISH SESSION */
+
+        function finishSession() {
+
+            stopTimer();
+
+            sessionActive = false;
+
+            document.getElementById("sessionCount").textContent =
+                "Routine completed";
+
+            document.getElementById("sessionIcon").textContent = "🎉";
+
+            document.getElementById("sessionPose").textContent =
+                "Well done!";
+
+            document.getElementById("sessionInstruction").textContent =
+                "You have completed your yoga routine. Take a moment to relax and notice how you feel.";
+
+            document.getElementById("timerDisplay").textContent = "DONE";
+
+            document.getElementById("progressFill").style.width = "100%";
+
+            document.getElementById("pauseBtn").textContent = "Completed";
+
+            updateCompletedList();
+
+        }
+
+
+        /* RESET SESSION */
+
+        function resetSession() {
+
+            stopTimer();
+
+            currentIndex = 0;
+            sessionActive = true;
+
+            showPose();
+
+            startTimer();
+
+        }
+
+
+        /* POSE LIBRARY */
+
+        function renderLibrary(filter = "all") {
+
+            const library = document.getElementById("poseLibrary");
+
+            library.innerHTML = "";
+
+            const filtered = poses.filter(p =>
+                filter === "all" || p.category === filter
+            );
+
+            filtered.forEach(pose => {
+
+                const card = document.createElement("div");
+
+                card.className = "pose-card";
+
+                card.innerHTML = `
+            <div class="pose-emoji">${pose.emoji}</div>
+            <h3>${pose.name}</h3>
+            <p>${pose.instruction}</p>
+            <p class="benefit"><strong>Benefit:</strong> ${pose.benefit}</p>
+        `;
+
+                library.appendChild(card);
+
+            });
+
+        }
+
+
+        document.querySelectorAll(".filter-btn").forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                document.querySelectorAll(".filter-btn").forEach(b => {
+                    b.classList.remove("active");
+                });
+
+                button.classList.add("active");
+
+                renderLibrary(button.dataset.filter);
+
+            });
+
+        });
+
+
+        /* INITIALIZE */
+
+        renderLibrary();
+        /* Smooth navigation to other local HTML pages */
+        document.querySelectorAll('a[href$=".html"]').forEach(link => {
+            link.addEventListener("click", async function(event) {
+                if (event.ctrlKey || event.metaKey || event.shiftKey ||
+                    event.altKey || event.button !== 0) return;
+
+                event.preventDefault();
+                const destination = this.href;
+
+                const animation = document.body.animate(
+                    [{
+                        opacity: 1,
+                        transform: "translateY(0)"
+                    }, {
+                        opacity: 0,
+                        transform: "translateY(10px)"
+                    }], {
+                        duration: 280,
+                        easing: "ease-in-out",
+                        fill: "forwards"
+                    }
+                );
+
+                try {
+                    await animation.finished;
+                } finally {
+                    window.location.href = destination;
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>

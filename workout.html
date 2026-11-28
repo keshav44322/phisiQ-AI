@@ -1,0 +1,2391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workout Planner | PHYSIQAI</title>
+
+    <style>
+         :root {
+            --bg: #080b09;
+            --panel: #111612;
+            --panel2: #171e19;
+            --line: #28332b;
+            --green: #b7ff63;
+            --text: #f1f5ef;
+            --muted: #9ba69c;
+            --red: #ff8a8a;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Inter, Arial, sans-serif;
+            line-height: 1.6;
+            animation: enter .4s ease both;
+        }
+        
+        @keyframes enter {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+        
+        button,
+        a,
+        select {
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        
+        button {
+            cursor: pointer;
+        }
+        
+        button:focus-visible,
+        a:focus-visible,
+        select:focus-visible,
+        input:focus-visible {
+            outline: 2px solid var(--green);
+            outline-offset: 3px;
+        }
+        
+        .container {
+            width: min(1160px, 92%);
+            margin: auto;
+        }
+        
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(8, 11, 9, .92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--line);
+        }
+        
+        .nav-inner {
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        
+        .logo {
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+        
+        .logo span {
+            color: var(--green);
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+        
+        .nav-links a:hover {
+            color: var(--green);
+        }
+        
+        .back-link {
+            color: var(--green) !important;
+        }
+        
+        .hero {
+            padding: 66px 0 40px;
+        }
+        
+        .eyebrow {
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 12px #b7ff6370;
+        }
+        
+        h1 {
+            max-width: 800px;
+            margin: 12px 0;
+            font-size: clamp(38px, 6vw, 66px);
+            line-height: 1.06;
+            letter-spacing: -3px;
+        }
+        
+        h1 span {
+            color: var(--green);
+        }
+        
+        .hero p {
+            max-width: 650px;
+            color: var(--muted);
+            font-size: 15px;
+        }
+        
+        .section {
+            padding: 30px 0 50px;
+        }
+        
+        .section-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+        
+        .section-heading h2 {
+            margin: 5px 0;
+            font-size: clamp(25px, 4vw, 34px);
+            letter-spacing: -1px;
+        }
+        
+        .section-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            margin: 0;
+        }
+        
+        .kicker {
+            color: var(--green);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 17px;
+            padding: 23px;
+        }
+        
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+        
+        .field label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+        
+        .field select,
+        .search-input {
+            width: 100%;
+            min-height: 46px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            padding: 10px 12px;
+            background: #0b100c;
+            color: var(--text);
+        }
+        
+        .primary-btn,
+        .secondary-btn {
+            border-radius: 9px;
+            padding: 11px 16px;
+            font-weight: 800;
+            font-size: 12px;
+            transition: .2s ease;
+        }
+        
+        .primary-btn {
+            border: 1px solid var(--green);
+            background: var(--green);
+            color: #10150d;
+        }
+        
+        .primary-btn:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+        
+        .secondary-btn {
+            border: 1px solid var(--line);
+            background: var(--panel2);
+            color: var(--text);
+        }
+        
+        .secondary-btn:hover {
+            border-color: var(--green);
+        }
+        
+        .controls-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+        
+        .small-note {
+            color: var(--muted);
+            font-size: 11px;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 16px;
+        }
+        
+        .stat {
+            border: 1px solid var(--line);
+            background: #0b100c;
+            border-radius: 12px;
+            padding: 15px;
+        }
+        
+        .stat strong {
+            display: block;
+            font-size: 22px;
+            color: var(--green);
+        }
+        
+        .stat span {
+            color: var(--muted);
+            font-size: 11px;
+        }
+        
+        .split-layout {
+            display: grid;
+            grid-template-columns: 270px minmax(0, 1fr);
+            gap: 18px;
+            align-items: start;
+        }
+        
+        .day-list {
+            display: grid;
+            gap: 9px;
+        }
+        
+        .day-button {
+            width: 100%;
+            text-align: left;
+            padding: 14px;
+            background: var(--panel);
+            color: var(--text);
+            border: 1px solid var(--line);
+            border-radius: 11px;
+        }
+        
+        .day-button.active {
+            border-color: var(--green);
+            background: #192318;
+        }
+        
+        .day-button strong {
+            display: block;
+            font-size: 13px;
+        }
+        
+        .day-button span {
+            color: var(--muted);
+            font-size: 11px;
+        }
+        
+        .day-button.active span {
+            color: #c6e6b0;
+        }
+        
+        .day-detail {
+            min-width: 0;
+        }
+        
+        .day-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+        
+        .day-top h3 {
+            margin: 3px 0;
+            font-size: 25px;
+            letter-spacing: -.7px;
+        }
+        
+        .day-top p {
+            margin: 4px 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+        
+        .pill {
+            display: inline-block;
+            border: 1px solid #3d5635;
+            color: var(--green);
+            border-radius: 50px;
+            padding: 5px 9px;
+            font-size: 10px;
+            white-space: nowrap;
+        }
+        
+        .exercise-list {
+            display: grid;
+            gap: 12px;
+        }
+        
+        .exercise-card {
+            padding: 17px;
+            border: 1px solid var(--line);
+            border-radius: 13px;
+            background: #0c110d;
+            transition: border-color .2s;
+        }
+        
+        .exercise-card:hover {
+            border-color: #52654a;
+        }
+        
+        .exercise-main {
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+            align-items: start;
+        }
+        
+        .exercise-main h4 {
+            margin: 0;
+            font-size: 15px;
+        }
+        
+        .exercise-main p {
+            margin: 4px 0 0;
+            font-size: 11px;
+            color: var(--muted);
+        }
+        
+        .exercise-number {
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 800;
+            min-width: 24px;
+        }
+        
+        .exercise-title-wrap {
+            display: flex;
+            gap: 11px;
+            min-width: 0;
+        }
+        
+        .exercise-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .metric {
+            background: #141b15;
+            padding: 9px;
+            border-radius: 8px;
+        }
+        
+        .metric strong {
+            display: block;
+            font-size: 13px;
+        }
+        
+        .metric span {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+        }
+        
+        .exercise-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 13px;
+        }
+        
+        .text-btn {
+            padding: 5px 0;
+            border: 0;
+            background: transparent;
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 700;
+        }
+        
+        .exercise-extra {
+            display: none;
+            margin-top: 15px;
+            padding-top: 14px;
+            border-top: 1px solid var(--line);
+        }
+        
+        .exercise-extra.open {
+            display: block;
+        }
+        
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+        
+        .detail-block h5 {
+            color: var(--green);
+            font-size: 11px;
+            margin: 0 0 5px;
+        }
+        
+        .detail-block p,
+        .detail-block li {
+            color: #c0c9c0;
+            font-size: 12px;
+            margin-top: 0;
+        }
+        
+        .detail-block ul {
+            padding-left: 18px;
+            margin-bottom: 0;
+        }
+        
+        .library-toolbar {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 210px;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+        
+        .filter-btn {
+            border: 1px solid var(--line);
+            border-radius: 50px;
+            padding: 7px 12px;
+            background: var(--panel);
+            color: var(--muted);
+            font-size: 11px;
+        }
+        
+        .filter-btn.active {
+            background: var(--green);
+            border-color: var(--green);
+            color: #10150d;
+            font-weight: 800;
+        }
+        
+        .library-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+        
+        .library-card {
+            border: 1px solid var(--line);
+            background: var(--panel);
+            border-radius: 13px;
+            padding: 16px;
+            min-width: 0;
+        }
+        
+        .library-card h3 {
+            font-size: 14px;
+            line-height: 1.4;
+            margin: 8px 0 5px;
+        }
+        
+        .library-card p {
+            color: var(--muted);
+            font-size: 11px;
+            margin: 5px 0;
+        }
+        
+        .library-card .primary-btn {
+            width: 100%;
+            margin-top: 12px;
+        }
+        
+        .tag {
+            display: inline-block;
+            padding: 4px 7px;
+            border-radius: 5px;
+            background: #1b2819;
+            color: var(--green);
+            font-size: 9px;
+            font-weight: 700;
+        }
+        
+        .no-results {
+            padding: 25px;
+            color: var(--muted);
+            border: 1px dashed var(--line);
+            border-radius: 12px;
+            grid-column: 1 / -1;
+            text-align: center;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 13px;
+        }
+        
+        .info-card {
+            border: 1px solid var(--line);
+            border-radius: 13px;
+            background: var(--panel);
+            padding: 18px;
+        }
+        
+        .info-card h3 {
+            font-size: 14px;
+            margin: 0 0 7px;
+        }
+        
+        .info-card p {
+            font-size: 12px;
+            color: var(--muted);
+            margin: 0;
+        }
+        
+        .notice {
+            padding: 15px;
+            border: 1px solid #35452e;
+            background: #101810;
+            border-radius: 11px;
+            color: #c4d3bf;
+            font-size: 12px;
+        }
+        
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 25px 0;
+            color: var(--muted);
+            font-size: 11px;
+            text-align: center;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 30;
+            background: #000b;
+            padding: 18px;
+            overflow-y: auto;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.show {
+            display: flex;
+        }
+        
+        .modal-box {
+            width: min(650px, 100%);
+            max-height: 90vh;
+            overflow-y: auto;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 17px;
+            padding: 23px;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            gap: 15px;
+        }
+        
+        .modal-header h2 {
+            margin: 4px 0 12px;
+        }
+        
+        .close-btn {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--panel2);
+            color: white;
+            padding: 7px 11px;
+        }
+        
+        @media (max-width: 850px) {
+            .split-layout {
+                grid-template-columns: 1fr;
+            }
+            .day-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .library-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 560px) {
+            .hero {
+                padding-top: 42px;
+            }
+            h1 {
+                letter-spacing: -1.8px;
+            }
+            .nav-links {
+                gap: 10px;
+                font-size: 11px;
+            }
+            .nav-inner {
+                min-height: 62px;
+            }
+            .logo {
+                font-size: 18px;
+            }
+            .controls {
+                grid-template-columns: 1fr;
+            }
+            .stats {
+                gap: 7px;
+            }
+            .stat {
+                padding: 10px;
+            }
+            .stat strong {
+                font-size: 18px;
+            }
+            .library-toolbar {
+                grid-template-columns: 1fr;
+            }
+            .library-grid {
+                grid-template-columns: 1fr;
+            }
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+            .panel {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="container nav-inner">
+            <a class="logo" href="index.html">PHYSIQ<span>AI</span></a>
+            <div class="nav-links">
+                <a href="index.html" class="back-link">← Home</a>
+                <a href="#planner">Planner</a>
+                <a href="#library">Exercise library</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="container hero">
+        <div class="eyebrow"><span class="dot"></span> Training intelligence</div>
+        <h1>Train with a <span>real plan.</span></h1>
+        <p>
+            Build a structured training week, understand every exercise, and explore a detailed library with target muscles, technique cues, sets, reps, rest times, and common mistakes.
+        </p>
+    </header>
+
+    <main class="container">
+
+        <section class="section" id="planner">
+            <div class="section-heading">
+                <div>
+                    <div class="kicker">01 / Personalization</div>
+                    <h2>Your training setup</h2>
+                    <p>Choose your experience, weekly availability, and primary goal.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="controls">
+                    <div class="field">
+                        <label for="level">Training experience</label>
+                        <select id="level">
+                    <option value="beginner">Beginner · New to training</option>
+                    <option value="intermediate" selected>Intermediate · Consistent training</option>
+                    <option value="advanced">Advanced · Experienced lifter</option>
+                </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="days">Training days per week</label>
+                        <select id="days">
+                    <option value="3">3 days</option>
+                    <option value="4" selected>4 days</option>
+                    <option value="5">5 days</option>
+                    <option value="6">6 days</option>
+                </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="goal">Primary goal</label>
+                        <select id="goal">
+                    <option value="muscle">Muscle growth</option>
+                    <option value="strength">Strength</option>
+                    <option value="fitness">General fitness</option>
+                </select>
+                    </div>
+                </div>
+
+                <div class="controls-actions">
+                    <button class="primary-btn" id="generateBtn">Generate my plan ↗</button>
+                    <span class="small-note">Your selection updates the weekly schedule and exercise prescriptions.</span>
+                </div>
+
+                <div class="stats">
+                    <div class="stat"><strong id="statDays">4</strong><span>Training days / week</span></div>
+                    <div class="stat"><strong id="statExercises">—</strong><span>Exercises in selected day</span></div>
+                    <div class="stat"><strong id="statGoal">Growth</strong><span>Training focus</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="weekly-plan">
+            <div class="section-heading">
+                <div>
+                    <div class="kicker">02 / Weekly breakdown</div>
+                    <h2>Your weekly split</h2>
+                    <p>Select a day to see its complete workout, exercise order, sets, reps, and instructions.</p>
+                </div>
+            </div>
+
+            <div class="split-layout">
+                <div class="day-list" id="dayList"></div>
+
+                <div class="panel day-detail">
+                    <div id="dayContent"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="library">
+            <div class="section-heading">
+                <div>
+                    <div class="kicker">03 / Movement database</div>
+                    <h2>Exercise library</h2>
+                    <p>Search specific movements and open their detailed technique guides.</p>
+                </div>
+                <span class="pill" id="libraryCount">0 exercises</span>
+            </div>
+
+            <div class="library-toolbar">
+                <input class="search-input" id="searchInput" type="search" placeholder="Search: chest-supported row, lateral raise, squat...">
+                <select class="search-input" id="equipmentFilter" aria-label="Filter by equipment">
+            <option value="all">All equipment</option>
+            <option value="Barbell">Barbell</option>
+            <option value="Dumbbell">Dumbbell</option>
+            <option value="Cable">Cable machine</option>
+            <option value="Machine">Machine</option>
+            <option value="Bodyweight">Bodyweight</option>
+            <option value="Other">Other equipment</option>
+        </select>
+            </div>
+
+            <div class="filter-row" id="muscleFilters"></div>
+            <div class="library-grid" id="libraryGrid"></div>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <div class="kicker">04 / Training knowledge</div>
+                    <h2>Train smarter</h2>
+                    <p>Practical principles for a more effective and sustainable routine.</p>
+                </div>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>Progressive overload</h3>
+                    <p>Build strength or repetitions gradually while maintaining good technique. Increase weight only when the current load feels controlled.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Recovery matters</h3>
+                    <p>Muscles need recovery between demanding sessions. Sleep, regular meals, rest days, and appropriate training volume all contribute.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Quality over ego</h3>
+                    <p>Use a controlled range of motion and a manageable load. Stop if you feel sharp pain, dizziness, or unusual symptoms.</p>
+                </div>
+            </div>
+
+            <div class="notice" style="margin-top:15px">
+                PHYSIQAI provides general educational workout templates, not a medical assessment. Adjust the plan to your ability, available equipment, and recovery. Beginners should learn unfamiliar lifts with a qualified trainer where possible.
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">PHYSIQAI · Train intelligently. Progress consistently.</div>
+    </footer>
+
+    <div class="modal" id="exerciseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div>
+                    <div class="kicker">Exercise guide</div>
+                    <h2 id="modalTitle">Exercise details</h2>
+                </div>
+                <button class="close-btn" id="closeModal" aria-label="Close exercise guide">✕</button>
+            </div>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================
+                                                                                           PHYSIQAI EXERCISE DATABASE
+                                                                                           Each movement has a specific name and individual guidance.
+                                                                                           ========================================================== */
+
+        const exercises = [{
+            id: "bench",
+            name: "Barbell Bench Press",
+            muscle: "Chest",
+            secondary: "Triceps, front delts",
+            equipment: "Barbell",
+            type: "Compound",
+            beginner: [3, "8–10", 120],
+            intermediate: [4, "6–10", 150],
+            advanced: [4, "5–8", 180],
+            strength: [4, "3–6", 180],
+            fitness: [3, "10–12", 90],
+            setup: "Lie on a flat bench with your feet planted. Grip the bar evenly, keep your shoulder blades stable, and position the bar over your chest.",
+            steps: ["Lower the bar under control toward the middle of your chest.", "Keep wrists stacked over your forearms and elbows at a comfortable angle.", "Press the bar upward until your arms are extended without forcefully locking the elbows."],
+            cues: "Keep your upper back stable, feet grounded, and bar path controlled.",
+            mistakes: ["Bouncing the bar off the chest.", "Lifting the hips off the bench.", "Attempting heavy sets without suitable safety support."],
+            alternative: "Dumbbell bench press or a chest press machine."
+        }, {
+            id: "incline-db",
+            name: "Incline Dumbbell Press",
+            muscle: "Chest",
+            secondary: "Front delts, triceps",
+            equipment: "Dumbbell",
+            type: "Compound",
+            beginner: [3, "8–12", 120],
+            intermediate: [3, "8–12", 120],
+            advanced: [4, "6–10", 150],
+            strength: [4, "6–8", 180],
+            fitness: [3, "10–15", 90],
+            setup: "Set the bench to a modest incline, commonly around 20–35 degrees. Start with dumbbells beside your upper chest.",
+            steps: ["Keep your feet planted and shoulders stable against the bench.", "Lower the dumbbells under control to a comfortable depth.", "Press upward without crashing the dumbbells together."],
+            cues: "Use a comfortable range of motion; keep the bench incline moderate.",
+            mistakes: ["Setting the bench excessively steep.", "Dropping the weights too low for your shoulder mobility.", "Using momentum to move the dumbbells."],
+            alternative: "Incline chest press machine."
+        }, {
+            id: "db-flat",
+            name: "Flat Dumbbell Press",
+            muscle: "Chest",
+            secondary: "Triceps, front delts",
+            equipment: "Dumbbell",
+            type: "Compound",
+            beginner: [3, "8–12", 120],
+            intermediate: [3, "8–12", 120],
+            advanced: [4, "6–10", 150],
+            strength: [4, "6–8", 180],
+            fitness: [3, "10–15", 90],
+            setup: "Lie on a flat bench with one dumbbell in each hand and feet firmly planted.",
+            steps: ["Begin with the dumbbells above your chest.", "Lower them slowly while keeping your forearms controlled.", "Press upward smoothly, maintaining a stable shoulder position."],
+            cues: "Choose a weight you can control throughout the whole repetition.",
+            mistakes: ["Allowing the shoulders to roll forward.", "Using an excessively deep range that causes discomfort.", "Letting dumbbells collide overhead."],
+            alternative: "Barbell bench press or chest press machine."
+        }, {
+            id: "machine-chest",
+            name: "Machine Chest Press",
+            muscle: "Chest",
+            secondary: "Triceps, front delts",
+            equipment: "Machine",
+            type: "Compound",
+            beginner: [3, "10–12", 90],
+            intermediate: [3, "8–12", 120],
+            advanced: [4, "8–12", 120],
+            strength: [4, "6–10", 150],
+            fitness: [2, "12–15", 75],
+            setup: "Adjust the seat so the handles are approximately level with your mid-chest. Set a comfortable starting position.",
+            steps: ["Keep your back supported against the pad.", "Press the handles forward smoothly.", "Return slowly without letting the weight stack slam."],
+            cues: "Adjust the seat before adding weight.",
+            mistakes: ["Setting handles too high or too low.", "Arching excessively to finish a repetition.", "Using a weight that prevents controlled returns."],
+            alternative: "Dumbbell press."
+        }, {
+            id: "cable-fly",
+            name: "Cable Chest Fly",
+            muscle: "Chest",
+            secondary: "Front delts",
+            equipment: "Cable",
+            type: "Isolation",
+            beginner: [2, "12–15", 60],
+            intermediate: [3, "12–15", 60],
+            advanced: [3, "10–15", 75],
+            strength: [2, "10–12", 75],
+            fitness: [2, "12–15", 60],
+            setup: "Position cable handles at an appropriate height. Stand with a stable stance and a slight bend in your elbows.",
+            steps: ["Start with your arms open at a comfortable stretch.", "Bring your hands together in front of your chest.", "Return slowly while maintaining the same elbow bend."],
+            cues: "Move from the shoulders; the elbows should not repeatedly bend and straighten.",
+            mistakes: ["Using momentum or excessively heavy weight.", "Forcing a painful shoulder stretch.", "Turning the movement into a press."],
+            alternative: "Pec deck machine."
+        }, {
+            id: "pec-deck",
+            name: "Pec Deck Fly",
+            muscle: "Chest",
+            secondary: "Front delts",
+            equipment: "Machine",
+            type: "Isolation",
+            beginner: [2, "12–15", 60],
+            intermediate: [3, "10–15", 60],
+            advanced: [3, "10–15", 75],
+            strength: [2, "10–12", 75],
+            fitness: [2, "12–15", 60],
+            setup: "Adjust the seat and arm pads so your shoulders feel comfortable and your upper arms are supported.",
+            steps: ["Start with the arms open without forcing the stretch.", "Bring the pads together using your chest muscles.", "Return slowly to the starting position."],
+            cues: "Keep your back supported and use a controlled tempo.",
+            mistakes: ["Overstretching at the start.", "Slamming the pads together.", "Shrugging your shoulders."],
+            alternative: "Cable chest fly."
+        }, {
+            id: "pushup",
+            name: "Push-Up",
+            muscle: "Chest",
+            secondary: "Triceps, core, front delts",
+            equipment: "Bodyweight",
+            type: "Compound",
+            beginner: [3, "6–12", 90],
+            intermediate: [3, "10–20", 90],
+            advanced: [4, "12–25", 90],
+            strength: [4, "6–12", 120],
+            fitness: [3, "8–15", 60],
+            setup: "Place your hands around shoulder width or slightly wider. Keep your body in a straight line from head to heels.",
+            steps: ["Lower your chest toward the floor under control.", "Keep elbows at a comfortable angle rather than flaring straight sideways.", "Push the floor away until your arms are extended."],
+            cues: "Brace your core and keep hips aligned with your shoulders.",
+            mistakes: ["Letting the hips sag.", "Half repetitions when full repetitions are possible.", "Flaring elbows excessively."],
+            alternative: "Incline push-up or machine chest press."
+        }, {
+            id: "lat-pulldown",
+            name: "Lat Pulldown",
+            muscle: "Back",
+            secondary: "Biceps, upper back",
+            equipment: "Cable",
+            type: "Compound",
+            beginner: [3, "10–12", 90],
+            intermediate: [3, "8–12", 120],
+            advanced: [4, "8–12", 120],
+            strength: [4, "6–10", 150],
+            fitness: [3, "10–15", 75],
+            setup: "Sit at the pulldown machine and secure your thighs under the pads. Grip the bar slightly wider than shoulder width if comfortable.",
+            steps: ["Begin with arms extended and torso stable.", "Pull the bar toward your upper chest by driving your elbows down.", "Return the bar slowly until your arms are extended again."],
+            cues: "Think elbows down toward your sides; keep the torso movement small.",
+            mistakes: ["Pulling the bar behind the neck.", "Swinging backward to move heavy loads.", "Using a grip width that causes shoulder discomfort."],
+            alternative: "Assisted pull-up or neutral-grip pulldown."
+        }, {
+            id: "seated-row",
+            name: "Seated Cable Row",
+            muscle: "Back",
+            secondary: "Biceps, rear delts",
+            equipment: "Cable",
+            type: "Compound",
+            beginner: [3, "10–12", 90],
+            intermediate: [3, "8–12", 120],
+            advanced: [4, "8–12", 120],
+            strength: [4, "6–10", 150],
+            fitness: [3, "10–15", 75],
+            setup: "Sit facing the cable machine with feet supported and knees slightly bent. Keep your torso upright.",
+            steps: ["Start with your arms extended and shoulders comfortable.", "Pull the handle toward your lower ribs by moving your elbows back.", "Return under control without rounding your back to reach farther."],
+            cues: "Lead with your elbows and keep your torso mostly still.",
+            mistakes: ["Rocking backward on every repetition.", "Shrugging toward your ears.", "Rounding the lower back to increase range."],
+            alternative: "Chest-supported row or one-arm dumbbell row."
+        }, {
+            id: "chest-row",
+            name: "Chest-Supported Row",
+            muscle: "Back",
+            secondary: "Rear delts, biceps",
+            equipment: "Dumbbell",
+            type: "Compound",
+            beginner: [3, "10–12", 90],
+            intermediate: [3, "8–12", 120],
+            advanced: [4, "8–12", 120],
+            strength: [4, "6–10", 150],
+            fitness: [3, "10–15", 75],
+            setup: "Set an incline bench and lie chest-down with feet stable. Hold dumbbells with arms hanging naturally.",
+            steps: ["Pull the dumbbells toward your lower ribs.", "Keep your chest against the bench and elbows moving backward.", "Lower the dumbbells until your arms are extended."],
+            cues: "Use the bench to reduce unnecessary body swinging.",
+            mistakes: ["Lifting the chest off the pad.", "Shrugging at the top.", "Using momentum instead of a controlled pull."],
+            alternative: "Seated cable row or supported machine row."
+        }, {
+            id: "db-row",
+            name: "One-Arm Dumbbell Row",
+            muscle: "Back",
+            secondary: "Biceps, rear delts",
+            equipment: "Dumbbell",
+            type: "Compound",
+            beginner: [3, "10–12 each side", 90],
+            intermediate: [3, "8–12 each side", 120],
+            advanced: [4, "8–12 each side", 120],
+            strength: [4, "6–10 each side", 150],
+            fitness: [3, "10–15 each side", 75],
+            setup: "Support one hand and knee on a bench or brace yourself in a stable position. Keep your spine neutral.",
+            steps: ["Let the dumbbell hang beneath your shoulder.", "Pull it toward your hip while keeping your torso stable.", "Lower the dumbbell slowly and repeat before switching sides."],
+            cues: "Pull toward the hip rather than straight toward the shoulder.",
+            mistakes: ["Twisting the torso to lift the weight.", "Jerking the dumbbell upward.", "Rounding the back."],
+            alternative: "Chest-supported row."
+        }, {
+            id: "barbell-row",
+            name: "Barbell Bent-Over Row",
+            muscle: "Back",
+            secondary: "Biceps, rear delts, spinal erectors",
+            equipment: "Barbell",
+            type: "Compound",
+            beginner: [2, "8–12", 120],
+            intermediate: [3, "6–10", 150],
+            advanced: [4, "6–10", 180],
+            strength: [4, "4–8", 180],
+            fitness: [3, "8–12", 120],
+            setup: "Stand with feet about hip-width apart. Hinge at the hips, keep the spine neutral, and hold the bar securely.",
+            steps: ["Begin with the bar hanging below your shoulders.", "Pull the bar toward your lower ribs or upper abdomen.", "Lower it under control while keeping your torso position stable."],
+            cues: "Choose a torso angle you can maintain throughout the set.",
+            mistakes: ["Rounding the lower back.", "Using large body jerks to move the bar.", "Choosing a load that prevents consistent technique."],
+            alternative: "Chest-supported row or seated cable row."
+        }, {
+            id: "pullup",
+            name: "Pull-Up",
+            muscle: "Back",
+            secondary: "Biceps, forearms",
+            equipment: "Bodyweight",
+            type: "Compound",
+            beginner: [3, "4–8", 120],
+            intermediate: [3, "6–10", 150],
+            advanced: [4, "6–12", 150],
+            strength: [4, "4–8", 180],
+            fitness: [3, "5–10", 120],
+            setup: "Grip a secure pull-up bar. Begin from a controlled hang with shoulders comfortable and your body stable.",
+            steps: ["Start by engaging your shoulders rather than swinging.", "Pull until your chin reaches bar height or as high as you can control.", "Lower yourself smoothly to the starting position."],
+            cues: "Use an assisted machine or resistance band if needed.",
+            mistakes: ["Kipping when strict repetitions are intended.", "Dropping rapidly from the top.", "Continuing through shoulder pain."],
+            alternative: "Lat pulldown or assisted pull-up."
+        }, {
+            id: "straight-pulldown",
+            name: "Straight-Arm Cable Pulldown",
+            muscle: "Back",
+            secondary: "Lats, core",
+            equipment: "Cable",
+            type: "Isolation",
+            beginner: [2, "12–15", 60],
+            intermediate: [3, "10–15", 75],
+            advanced: [3, "10–15", 75],
+            strength: [2, "10–12", 75],
+            fitness: [2, "12–15", 60],
+            setup: "Stand facing a high cable with a straight bar or rope. Hinge slightly at the hips and keep elbows softly bent.",
+            steps: ["Start with hands in front of you and arms extended comfortably.", "Pull the attachment down toward your thighs without turning it into a triceps press.", "Return slowly to the start."],
+            cues: "Keep elbow angle nearly constant throughout the movement.",
+            mistakes: ["Leaning your whole body backward.", "Bending and straightening the elbows repeatedly.", "Using excessive load."],
+            alternative: "Lat pulldown."
+        }, {
+            id: "facepull",
+            name: "Cable Face Pull",
+            muscle: "Back",
+            secondary: "Rear delts, external rotators",
+            equipment: "Cable",
+            type: "Accessory",
+            beginner: [2, "12–15", 60],
+            intermediate: [3, "12–15", 60],
+            advanced: [3, "12–20", 60],
+            strength: [2, "12–15", 60],
+            fitness: [2, "12–15", 60],
+            setup: "Attach a rope around face height. Hold the ends with a neutral grip and step back to create gentle tension.",
+            steps: ["Pull the rope toward your face, separating the ends.", "Keep elbows lifted comfortably and shoulder blades moving naturally.", "Return slowly with control."],
+            cues: "Use a light-to-moderate load and prioritize smooth movement.",
+            mistakes: ["Pulling toward the stomach.", "Shrugging excessively.", "Turning the movement into a full-body lean."],
+            alternative: "Reverse pec deck."
+        }, {
+            id: "ohp",
+            name: "Overhead Press",
+            muscle: "Shoulders",
+            secondary: "Triceps, upper chest",
+            equipment: "Barbell",
+            type: "Compound",
+            beginner: [3, "8–10", 120],
+            intermediate: [3, "6–10", 150],
+            advanced: [4, "5–8", 180],
+            strength: [4, "3–6", 180],
+            fitness: [3, "8–12", 90],
+            setup: "Stand with feet stable and hold the bar at shoulder height. Brace your abdomen and keep ribs stacked over your pelvis.",
+            steps: ["Press the bar upward in a controlled path.", "Move your head slightly back as the bar passes, then bring it beneath the bar.", "Lower the bar to shoulder height without losing your brace."],
+            cues: "Avoid leaning backward to finish the lift.",
+            mistakes: ["Overarching the lower back.", "Using a stance that feels unstable.", "Forcing painful overhead range."],
+            alternative: "Seated dumbbell shoulder press."
+        }, {
+            id: "db-shoulder",
+            name: "Dumbbell Shoulder Press",
+            muscle: "Shoulders",
+            secondary: "Triceps",
+            equipment: "Dumbbell",
+            type: "Compound",
+            beginner: [3, "8–12", 90],
+            intermediate: [3, "8–12", 120],
+            advanced: [4, "6–10", 150],
+            strength: [4, "5–8", 150],
+            fitness: [3, "10–12", 75],
+            setup: "Sit with back support if needed. Hold dumbbells around shoulder height with wrists stacked over elbows.",
+            steps: ["Press the dumbbells upward without banging them together.", "Keep your torso steady and shoulders comfortable.", "Lower to a controlled starting position."],
+            cues: "Use a weight that allows both arms to move evenly.",
+            mistakes: ["Excessive lower-back arching.", "Dropping elbows far below a comfortable range.", "Using momentum to start every rep."],
+            alternative: "Machine shoulder press."
+        }, {
+            id: "lateral-raise",
+            name: "Dumbbell Lateral Raise",
+            muscle: "Shoulders",
+            secondary: "Side delts",
+            equipment: "Dumbbell",
+            type: "Isolation",
+            beginner: [2, "12–15", 60],
+            intermediate: [3, "12–15", 60],
+            advanced: [4, "12–20", 60],
+            strength: [3, "10–12", 75],
+            fitness: [2, "12–15", 60],
+            setup: "Stand tall with a dumbbell in each hand and elbows slightly bent.",
+            steps: ["Raise your arms outward to a comfortable height around shoulder level.", "Keep wrists neutral and movement controlled.", "Lower the dumbbells slowly without swinging."],
+            cues: "Lead with your elbows and use modest weights.",
+            mistakes: ["Swinging the torso.", "Shrugging aggressively.", "Raising through shoulder pain."],
+            alternative: "Cable lateral raise or lateral raise machine."
+        }, {
+            id: "rear-delt",
+            name: "Reverse Pec Deck",
+            muscle: "Shoulders",
+            secondary: "Rear delts, upper back",
+            equipment: "Machine",
+            type: "Isolation",
+            beginner: [2, "12–15", 60],
+            intermediate: [3, "12–15", 60],
+            advanced: [3, "12–20", 60],
+            strength: [2, "10–12", 75],
+            fitness: [2, "12–15", 60],
+            setup: "Face the machine pad and adjust the seat so the handles are around shoulder height.",
+            steps: ["Hold the handles with a comfortable grip.", "Move the arms outward and backward without shrugging.", "Return slowly until you feel a controlled stretch."],
+            cues: "Keep the torso supported and movement smooth.",
+            mistakes: ["Using heavy weights and swinging.", "Bending the elbows excessively.", "Shrugging throughout the repetition."],
+            alternative: "Cable rear-delt fly or face pull."
+        }, {
+            id: "front-raise",
+            name: "Dumbbell Front Raise",
+            muscle: "Shoulders",
+            secondary: "Front delts",
+            equipment: "Dumbbell",
+            type: "Isolation",
+            beginner: [2, "10–15", 60],
+            intermediate: [2, "10–15", 60],
+            advanced: [3, "10–15", 60],
+            strength: [2, "10–12", 60],
+            fitness: [2, "12–15", 60],
+            setup: "Stand tall with dumbbells in front of your thighs and elbows softly bent.",
+            steps: ["Raise the dumbbells forward to a comfortable height.", "Avoid leaning backward or using a swing.", "Lower slowly to the starting position."],
+            cues: "Front delts also work during chest presses, so extra sets may not be necessary.",
+            mistakes: ["Lifting heavier than you can control.", "Leaning backward.", "Continuing through shoulder discomfort."],
+            alternative: "Cable front raise."
+        }, {
+            id: "ez-curl",
+            name: "EZ-Bar Biceps Curl",
+            muscle: "Biceps",
+            secondary: "Brachialis, forearms",
+            equipment: "Barbell",
+            type: "Isolation",
+            beginner: [3, "10–12", 75],
+            intermediate: [3, "8–12", 75],
+            advanced: [4, "8–12", 90],
+            strength: [4, "6–10", 120],
+            fitness: [2, "12–15", 60],
+            setup: "Stand with feet stable and hold an EZ-bar with a comfortable angled grip. Keep elbows near your sides.",
+            steps: ["Curl the bar without moving your upper arms excessively.", "Squeeze your biceps near the top without leaning backward.", "Lower the bar slowly until your arms are extended comfortably."],
+            cues: "Keep your wrists comfortable and torso still.",
+            mistakes: ["Swinging the torso.", "Moving the elbows far forward to finish.", "Dropping the weight on the way down."],
+            alternative: "Dumbbell curl."
+        }, {
+            id: "db-curl",
+            name: "Alternating Dumbbell Curl",
+            muscle: "Biceps",
+            secondary: "Forearms",
+            equipment: "Dumbbell",
+            type: "Isolation",
+            beginner: [3, "10–12 each side", 60],
+            intermediate: [3, "8–12 each side", 75],
+            advanced: [3, "8–12 each side", 90],
+            strength: [3, "6–10 each side", 90],
+            fitness: [2, "12–15 each side", 60],
+            setup: "Stand or sit with a dumbbell in each hand and elbows near your sides.",
+            steps: ["Curl one dumbbell while keeping the upper arm stable.", "Lower it slowly before or while alternating to the other side.", "Keep both shoulders relaxed."],
+            cues: "Rotate the palm upward naturally if it feels comfortable.",
+            mistakes: ["Rocking to lift the dumbbell.", "Letting elbows drift forward repeatedly.", "Using a painful wrist position."],
+            alternative: "EZ-bar curl or cable curl."
+        }, {
+            id: "hammer",
+            name: "Hammer Curl",
+            muscle: "Biceps",
+            secondary: "Brachialis, brachioradialis",
+            equipment: "Dumbbell",
+            type: "Isolation",
+            beginner: [2, "10–12", 60],
+            intermediate: [3, "10–12", 75],
+            advanced: [3, "8–12", 75],
+            strength: [3, "8–10", 90],
+            fitness: [2, "12–15", 60],
+            setup: "Hold dumbbells at your sides with palms facing each other.",
+            steps: ["Curl the weights upward while keeping palms facing inward.", "Keep elbows close to your torso.", "Lower the weights slowly."],
+            cues: "Use the same neutral wrist position throughout the set.",
+            mistakes: ["Swinging the dumbbells.", "Shrugging to help the curl.", "Bending the wrists backward."],
+            alternative: "Rope hammer curl."
+        }, {
+            id: "preacher",
+            name: "Preacher Curl",
+            muscle: "Biceps",
+            secondary: "Brachialis",
+            equipment: "Machine",
+            type: "Isolation",
+            beginner: [2, "10–12", 60],
+            intermediate: [3, "10–12", 75],
+            advanced: [3, "8–12", 90],
+            strength: [3, "8–10", 90],
+            fitness: [2, "12–15", 60],
+            setup: "Adjust the preacher pad so your upper arms are supported. Use a comfortable grip and a manageable load.",
+            steps: ["Start with arms nearly extended but not forced straight.", "Curl the weight upward without lifting your upper arms off the pad.", "Lower slowly through a comfortable range."],
+            cues: "Avoid forcing the bottom position into a deep elbow stretch.",
+            mistakes: ["Using momentum.", "Dropping rapidly into the bottom position.", "Choosing a load that causes elbow discomfort."],
+            alternative: "Seated dumbbell curl."
+        }, {
+            id: "triceps-pushdown",
+            name: "Cable Triceps Pushdown",
+            muscle: "Triceps",
+            secondary: "Forearms",
+            equipment: "Cable",
+            type: "Isolation",
+            beginner: [3, "10–15", 60],
+            intermediate: [3, "10–15", 60],
+            advanced: [4, "8–12", 75],
+            strength: [3, "8–12", 90],
+            fitness: [2, "12–15", 60],
+            setup: "Attach a rope or straight bar to a high cable. Stand upright with elbows close to your sides.",
+            steps: ["Begin with elbows bent and upper arms stable.", "Push the attachment downward until your arms are extended comfortably.", "Return slowly without allowing elbows to drift forward excessively."],
+            cues: "The movement should mainly occur at the elbows.",
+            mistakes: ["Leaning body weight onto the attachment.", "Flaring elbows widely.", "Using momentum to move the stack."],
+            alternative: "Resistance-band pushdown."
+        }, {
+            id: "overhead-triceps",
+            name: "Overhead Cable Triceps Extension",
+            muscle: "Triceps",
+            secondary: "Long head of triceps",
+            equipment: "Cable",
+            type: "Isolation",
+            beginner: [2, "10–15", 60],
+            intermediate: [3, "10–15", 75],
+            advanced: [3, "10–15", 75],
+            strength: [3, "8–12", 90],
+            fitness: [2, "12–15", 60],
+            setup: "Use a cable rope and take a stable stance facing away from the machine or in a position that lets the cable move comfortably behind your head.",
+            steps: ["Start with elbows bent and upper arms positioned overhead.", "Extend your elbows without flaring them excessively.", "Return slowly to a comfortable stretch."],
+            cues: "Keep your ribs controlled and avoid arching your back.",
+            mistakes: ["Moving the shoulders excessively.", "Using a load that pulls your posture out of position.", "Forcing an uncomfortable elbow or shoulder range."],
+            alternative: "Dumbbell overhead triceps extension."
+        }, {
+            id: "skullcrusher",
+            name: "Lying EZ-Bar Triceps Extension",
+            muscle: "Triceps",
+            secondary: "Long head of triceps",
+            equipment: "Barbell",
+            type: "Isolation",
+            beginner: [2, "10–12", 75],
+            intermediate: [3, "8–12", 90],
+            advanced: [3, "8–12", 90],
+            strength: [3, "6–10", 120],
+            fitness: [2, "12–15", 60],
+            setup: "Lie on a bench holding an EZ-bar above your chest. Keep wrists secure and shoulders stable.",
+            steps: ["Bend your elbows to lower the bar toward a comfortable point near or behind your head.", "Keep upper arms relatively stable.", "Extend the elbows to return the bar upward under control."],
+            cues: "Start light while learning the movement.",
+            mistakes: ["Dropping the bar toward the face.", "Using a painful elbow angle.", "Allowing upper arms to swing excessively."],
+            alternative: "Cable triceps extension."
+        }, {
+            id: "close-pushup",
+            name: "Close-Grip Push-Up",
+            muscle: "Triceps",
+            secondary: "Chest, front delts, core",
+            equipment: "Bodyweight",
+            type: "Compound",
+            beginner: [2, "6–12", 75],
+            intermediate: [3, "8–15", 75],
+            advanced: [3, "12–20", 90],
+            strength: [3, "6–12", 90],
+            fitness: [2, "8–15", 60],
+            setup: "Set your hands around shoulder width or slightly narrower, choosing a position comfortable for your wrists.",
+            steps: ["Lower your body while keeping elbows reasonably close to your sides.", "Keep your trunk aligned.", "Push back up without letting your hips sag."],
+            cues: "Use an incline to reduce difficulty if needed.",
+            mistakes: ["Hands extremely close together despite wrist discomfort.", "Letting the lower back sag.", "Using partial repetitions unintentionally."],
+            alternative: "Cable triceps pushdown."
+        }, {
+            id: "squat",
+            name: "Barbell Back Squat",
+            muscle: "Quadriceps",
+            secondary: "Glutes, adductors, core",
+            equipment: "Barbell",
+            type: "Compound",
+            beginner: [3, "8–10", 150],
+            intermediate: [4, "6–10", 180],
+            advanced: [4, "4–8", 210],
+            strength: [4, "3–6", 210],
+            fitness: [3, "8–12", 120],
+            setup: "Position the bar securely on your upper back, stand with feet in a comfortable stance, and brace your trunk.",
+            steps: ["Bend at the hips and knees while keeping your whole foot planted.", "Descend only as far as you can maintain balance and good control.", "Drive through the floor to stand back up."],
+            cues: "Use a rack with safety arms when available and learn the movement with a manageable load.",
+            mistakes: ["Heels lifting unintentionally.", "Knees collapsing inward uncontrollably.", "Going heavier than your technique allows."],
+            alternative: "Goblet squat or leg press."
+        }, {
+            id: "leg-press",
+            name: "Leg Press",
+            muscle: "Quadriceps",
+            secondary: "Glutes, hamstrings",
+            equipment: "Machine",
+            type: "Compound",
+            beginner: [3, "10–12", 120],
+            intermediate: [3, "8–12", 150],
+            advanced: [4, "8–12", 150],
+            strength: [4, "6–10", 180],
+            fitness: [3, "10–15", 90],
+            setup: "Adjust the seat and place your feet on the platform around shoulder width or in your natural stance.",
+            steps: ["Lower the platform until your hips and lower back remain supported.", "Press through your feet without snapping your knees straight.", "Lower slowly to the same controlled depth."],
+            cues: "Keep your pelvis against the pad and choose a comfortable depth.",
+            mistakes: ["Allowing the lower back to round off the pad.", "Locking knees forcefully.", "Loading more weight than you can control."],
+            alternative: "Goblet squat or supported squat."
+        }, {
+            id: "goblet",
+            name: "Goblet Squat",
+            muscle: "Quadriceps",
+            secondary: "Glutes, core",
+            equipment: "Dumbbell",
+            type: "Compound",
+            beginner: [3, "8–12", 90],
+            intermediate: [3, "10–12", 120],
+            advanced: [4, "8–12", 120],
+            strength: [3, "8–10", 120],
+            fitness: [3, "10–15", 75],
+            setup: "Hold a dumbbell close to your chest and stand with feet in a comfortable squat stance.",
+            steps: ["Bend your knees and hips together as you descend.", "Keep your chest comfortable and feet planted.", "Stand up smoothly without bouncing at the bottom."],
+            cues: "Use the dumbbell as a counterbalance and maintain a stable trunk.",
+            mistakes: ["Allowing heels to rise unintentionally.", "Rushing through the bottom position.", "Holding the dumbbell far away from your chest."],
+            alternative: "Leg press or bodyweight squat."
+        }, {
+            id: "leg-extension",
+            name: "Leg Extension",
+            muscle: "Quadriceps",
+            secondary: "Rectus femoris",
+            equipment: "Machine",
+            type: "Isolation",
+            beginner: [2, "12–15", 60],
+            intermediate: [3, "10–15", 75],
+            advanced: [3, "10–15", 75],
+            strength: [3, "8–12", 90],
+            fitness: [2, "12–15", 60],
+            setup: "Adjust the seat and shin pad so the machine's pivot aligns roughly with your knee joint.",
+            steps: ["Start with knees bent comfortably.", "Extend your knees smoothly to lift the pad.", "Lower the weight slowly without letting the stack crash."],
+            cues: "Use a pain-free range and keep your hips against the seat.",
+            mistakes: ["Kicking the weight up.", "Using a poorly adjusted machine.", "Continuing when the knee feels painful."],
+            alternative: "Supported squat or leg press."
+        }, {
+            id: "rdl",
+            name: "Romanian Deadlift",
+            muscle: "Hamstrings",
+            secondary: "Glutes, spinal erectors",
+            equipment: "Barbell",
+            type: "Compound",
+            beginner: [3, "8–10", 150],
+            intermediate: [3, "8–12", 150],
+            advanced: [4, "6–10", 180],
+            strength: [4, "5–8", 180],
+            fitness: [3, "8–12", 120],
+            setup: "Stand holding the bar in front of your thighs. Keep knees slightly bent and brace your trunk.",
+            steps: ["Push your hips backward while the bar travels close to your legs.", "Lower only as far as your hamstring flexibility and neutral spine allow.", "Drive your hips forward to return to standing."],
+            cues: "This is primarily a hip hinge, not a deep squat.",
+            mistakes: ["Rounding the back to reach lower.", "Moving the bar far away from the legs.", "Turning the lift into repeated knee bending."],
+            alternative: "Dumbbell Romanian deadlift or cable pull-through."
+        }, {
+            id: "leg-curl",
+            name: "Seated Leg Curl",
+            muscle: "Hamstrings",
+            secondary: "Calves",
+            equipment: "Machine",
+            type: "Isolation",
+            beginner: [3, "10–15", 75],
+            intermediate: [3, "10–15", 75],
+            advanced: [4, "8–12", 90],
+            strength: [3, "8–12", 90],
+            fitness: [2, "12–15", 60],
+            setup: "Adjust the seat and pads to fit your legs and secure your thighs comfortably.",
+            steps: ["Start with your knees extended to a comfortable position.", "Curl the pad downward by bending your knees.", "Return slowly without allowing the stack to slam."],
+            cues: "Keep your hips supported and avoid rushing the eccentric phase.",
+            mistakes: ["Lifting the hips off the seat.", "Using momentum.", "Using a painful range of motion."],
+            alternative: "Lying leg curl."
+        }, {
+            id: "split-squat",
+            name: "Dumbbell Split Squat",
+            muscle: "Quadriceps",
+            secondary: "Glutes, adductors",
+            equipment: "Dumbbell",
+            type: "Compound",
+            beginner: [2, "8–10 each side", 90],
+            intermediate: [3, "8–12 each side", 120],
+            advanced: [3, "8–12 each side", 120],
+            strength: [3, "6–10 each side", 150],
+            fitness: [2, "10–12 each side", 75],
+            setup: "Stand in a staggered stance with feet separated front to back. Hold dumbbells only if you can balance comfortably.",
+            steps: ["Lower your body by bending both knees.", "Keep the front foot planted and torso stable.", "Push through the front foot to return to the starting position."],
+            cues: "Use a wall or support for balance while learning.",
+            mistakes: ["Taking a stance that feels unstable.", "Losing balance to chase depth.", "Letting the front heel lift unintentionally."],
+            alternative: "Leg press or supported split squat."
+        }, {
+            id: "hip-thrust",
+            name: "Barbell Hip Thrust",
+            muscle: "Glutes",
+            secondary: "Hamstrings, core",
+            equipment: "Barbell",
+            type: "Compound",
+            beginner: [3, "10–12", 120],
+            intermediate: [3, "8–12", 120],
+            advanced: [4, "8–12", 150],
+            strength: [4, "6–10", 150],
+            fitness: [3, "10–15", 90],
+            setup: "Rest your upper back against a stable bench and position a padded bar across your hips.",
+            steps: ["Start with hips lowered and feet planted.", "Drive through your feet to raise your hips.", "Finish with your torso and thighs aligned without overextending the lower back."],
+            cues: "Keep your ribs down and pause briefly at the top if comfortable.",
+            mistakes: ["Overarching the lower back at lockout.", "Using an unstable bench.", "Placing the bar directly on unpadded hip bones."],
+            alternative: "Glute bridge or cable pull-through."
+        }, {
+            id: "calf-raise",
+            name: "Standing Calf Raise",
+            muscle: "Calves",
+            secondary: "Gastrocnemius, soleus",
+            equipment: "Machine",
+            type: "Isolation",
+            beginner: [3, "12–15", 60],
+            intermediate: [3, "10–15", 60],
+            advanced: [4, "10–20", 60],
+            strength: [3, "8–12", 75],
+            fitness: [2, "12–20", 60],
+            setup: "Position your shoulders under the machine pads or hold support for balance. Keep the balls of your feet supported securely.",
+            steps: ["Lower your heels through a comfortable stretch.", "Rise onto the balls of your feet.", "Pause briefly at the top and lower slowly."],
+            cues: "Use a full comfortable range rather than bouncing.",
+            mistakes: ["Bouncing rapidly at the bottom.", "Using very short repetitions.", "Losing balance."],
+            alternative: "Dumbbell calf raise."
+        }, {
+            id: "plank",
+            name: "Forearm Plank",
+            muscle: "Core",
+            secondary: "Abs, obliques, glutes",
+            equipment: "Bodyweight",
+            type: "Core",
+            beginner: [3, "20–40 sec", 60],
+            intermediate: [3, "30–60 sec", 60],
+            advanced: [3, "45–75 sec", 60],
+            strength: [3, "30–60 sec", 60],
+            fitness: [3, "20–60 sec", 45],
+            setup: "Place your forearms on the floor with elbows under your shoulders and legs extended.",
+            steps: ["Brace your abdomen and squeeze your glutes gently.", "Keep your head, torso, and legs aligned.", "Hold while breathing steadily, then stop before your position breaks down."],
+            cues: "Quality of position matters more than holding for an extreme duration.",
+            mistakes: ["Letting hips sag.", "Raising hips excessively.", "Holding your breath."],
+            alternative: "Knee plank or dead bug."
+        }, {
+            id: "cable-crunch",
+            name: "Kneeling Cable Crunch",
+            muscle: "Core",
+            secondary: "Rectus abdominis",
+            equipment: "Cable",
+            type: "Core",
+            beginner: [2, "12–15", 60],
+            intermediate: [3, "10–15", 60],
+            advanced: [3, "10–15", 75],
+            strength: [3, "8–12", 75],
+            fitness: [2, "12–15", 60],
+            setup: "Attach a rope to a high cable and kneel at a comfortable distance from the machine.",
+            steps: ["Hold the rope near your head without pulling on your neck.", "Curl your rib cage toward your pelvis.", "Return slowly without letting the weight pull you upright abruptly."],
+            cues: "Focus on trunk flexion rather than pulling with your arms.",
+            mistakes: ["Yanking the rope with the arms.", "Moving only at the hips.", "Using excessive weight."],
+            alternative: "Reverse crunch."
+        }, {
+            id: "deadbug",
+            name: "Dead Bug",
+            muscle: "Core",
+            secondary: "Deep abdominal stabilizers",
+            equipment: "Bodyweight",
+            type: "Core",
+            beginner: [2, "8–10 each side", 45],
+            intermediate: [3, "8–12 each side", 45],
+            advanced: [3, "10–12 each side", 60],
+            strength: [3, "8–10 each side", 60],
+            fitness: [2, "8–12 each side", 45],
+            setup: "Lie on your back with arms pointing upward and hips and knees bent to about 90 degrees.",
+            steps: ["Brace your abdomen and keep your lower back in a comfortable stable position.", "Slowly extend one arm and the opposite leg.", "Return and alternate sides without rushing."],
+            cues: "Shorten the range if your back starts to arch.",
+            mistakes: ["Moving too quickly.", "Allowing the back to arch excessively.", "Holding your breath."],
+            alternative: "Bird dog."
+        }, {
+            id: "reverse-crunch",
+            name: "Reverse Crunch",
+            muscle: "Core",
+            secondary: "Abs, hip flexors",
+            equipment: "Bodyweight",
+            type: "Core",
+            beginner: [2, "10–12", 45],
+            intermediate: [3, "10–15", 45],
+            advanced: [3, "12–20", 60],
+            strength: [3, "8–12", 60],
+            fitness: [2, "12–15", 45],
+            setup: "Lie on your back with knees bent and arms beside your body.",
+            steps: ["Brace your core and bring your knees toward your torso.", "Curl your pelvis slightly off the floor without swinging.", "Lower your hips back down slowly."],
+            cues: "Keep the motion small and controlled.",
+            mistakes: ["Swinging your legs for momentum.", "Using your hands to force the movement.", "Arching the lower back between repetitions."],
+            alternative: "Dead bug or cable crunch."
+        }, {
+            id: "wrist-curl",
+            name: "Seated Wrist Curl",
+            muscle: "Forearms",
+            secondary: "Wrist flexors",
+            equipment: "Dumbbell",
+            type: "Isolation",
+            beginner: [2, "12–15", 45],
+            intermediate: [3, "12–15", 45],
+            advanced: [3, "12–20", 45],
+            strength: [3, "10–12", 60],
+            fitness: [2, "12–15", 45],
+            setup: "Sit with forearms supported on your thighs or a bench and hold light dumbbells with palms facing upward.",
+            steps: ["Allow your wrists to extend slightly within a comfortable range.", "Curl your wrists upward without lifting your forearms.", "Lower the weights slowly."],
+            cues: "Start light; forearm muscles can fatigue quickly.",
+            mistakes: ["Moving the entire forearm.", "Using excessive weight.", "Forcing the wrist into painful positions."],
+            alternative: "Cable wrist curl."
+        }, {
+            id: "reverse-curl",
+            name: "Reverse EZ-Bar Curl",
+            muscle: "Forearms",
+            secondary: "Brachioradialis, brachialis",
+            equipment: "Barbell",
+            type: "Isolation",
+            beginner: [2, "10–12", 60],
+            intermediate: [3, "10–12", 60],
+            advanced: [3, "8–12", 75],
+            strength: [3, "8–10", 90],
+            fitness: [2, "12–15", 60],
+            setup: "Hold an EZ-bar with an overhand grip and keep your elbows close to your sides.",
+            steps: ["Curl the bar upward while keeping wrists neutral.", "Keep your torso still.", "Lower slowly to the starting position."],
+            cues: "Use less weight than you would for a standard biceps curl if needed.",
+            mistakes: ["Swinging the bar.", "Bending wrists excessively.", "Using a grip that causes discomfort."],
+            alternative: "Dumbbell reverse curl."
+        }, {
+            id: "back-extension",
+            name: "Back Extension",
+            muscle: "Back",
+            secondary: "Glutes, hamstrings",
+            equipment: "Machine",
+            type: "Accessory",
+            beginner: [2, "10–12", 75],
+            intermediate: [3, "10–15", 75],
+            advanced: [3, "10–15", 90],
+            strength: [3, "8–12", 90],
+            fitness: [2, "12–15", 60],
+            setup: "Adjust the back-extension bench so your hips are supported and you can hinge comfortably.",
+            steps: ["Begin with your torso aligned with your legs.", "Hinge forward at the hips within a comfortable range.", "Raise your torso until aligned again without overextending."],
+            cues: "Start with bodyweight before adding resistance.",
+            mistakes: ["Hyperextending the lower back at the top.", "Rushing the repetitions.", "Adding weight before mastering the hinge."],
+            alternative: "Bird dog or light Romanian deadlift."
+        }];
+
+        /* NEW REGIONAL EXERCISE VARIATIONS */
+
+        const extraExercises = [{
+            id: "decline-chest",
+            name: "Decline Dumbbell Press",
+            muscle: "Chest",
+            secondary: "Triceps, front delts",
+            equipment: "Dumbbell",
+            type: "Compound",
+            region: "Lower chest",
+            beginner: [2, "10–12", 120],
+            intermediate: [3, "8–12", 120],
+            advanced: [3, "6–10", 150],
+            strength: [3, "6–8", 150],
+            fitness: [2, "12–15", 90],
+            setup: "Use a decline bench with dumbbells and secure positioning.",
+            steps: ["Lower dumbbells toward the lower chest.", "Keep wrists stable.", "Press upward smoothly."],
+            cues: "Use a comfortable decline angle.",
+            mistakes: ["Excessive arching.", "Uncontrolled lowering.", "Using excessive weight."],
+            alternative: "Decline machine press."
+        }, {
+            id: "high-low-fly",
+            name: "High-to-Low Cable Fly",
+            muscle: "Chest",
+            secondary: "Front delts",
+            equipment: "Cable",
+            type: "Isolation",
+            region: "Lower chest",
+            beginner: [2, "12–15", 60],
+            intermediate: [3, "12–15", 60],
+            advanced: [3, "10–15", 75],
+            strength: [2, "10–12", 75],
+            fitness: [2, "12–15", 60],
+            setup: "Set cables above shoulder height.",
+            steps: ["Start with arms open.", "Bring hands downward and together.", "Return slowly."],
+            cues: "Keep a slight elbow bend.",
+            mistakes: ["Using momentum.", "Excessive weight.", "Overstretching."],
+            alternative: "Decline dumbbell press."
+        }, {
+            id: "low-high-fly",
+            name: "Low-to-High Cable Fly",
+            muscle: "Chest",
+            secondary: "Front delts",
+            equipment: "Cable",
+            type: "Isolation",
+            region: "Upper chest",
+            beginner: [2, "12–15", 60],
+            intermediate: [3, "12–15", 60],
+            advanced: [3, "10–15", 75],
+            strength: [2, "10–12", 75],
+            fitness: [2, "12–15", 60],
+            setup: "Set cable handles near the bottom.",
+            steps: ["Begin with hands near your hips.", "Raise arms diagonally toward upper chest height.", "Return slowly."],
+            cues: "Keep shoulders relaxed.",
+            mistakes: ["Swinging the torso.", "Bending elbows excessively.", "Using heavy weight."],
+            alternative: "Incline dumbbell press."
+        }, {
+            id: "tbar-row",
+            name: "T-Bar Row",
+            muscle: "Back",
+            secondary: "Biceps, rear delts",
+            equipment: "Other",
+            type: "Compound",
+            region: "Mid-back",
+            beginner: [2, "10–12", 120],
+            intermediate: [3, "8–12", 120],
+            advanced: [4, "6–10", 150],
+            strength: [4, "5–8", 180],
+            fitness: [2, "12–15", 90],
+            setup: "Stand at a T-bar row station with a stable stance.",
+            steps: ["Brace your trunk.", "Pull the handle toward your torso.", "Lower under control."],
+            cues: "Keep your back stable.",
+            mistakes: ["Jerking the weight.", "Rounding the back.", "Excessive torso movement."],
+            alternative: "Chest-supported row."
+        }, {
+            id: "reverse-grip-row",
+            name: "Reverse-Grip Cable Row",
+            muscle: "Back",
+            secondary: "Biceps, lats",
+            equipment: "Cable",
+            type: "Compound",
+            region: "Mid-back",
+            beginner: [2, "10–12", 90],
+            intermediate: [3, "8–12", 120],
+            advanced: [3, "8–12", 120],
+            strength: [3, "6–10", 150],
+            fitness: [2, "12–15", 75],
+            setup: "Use a comfortable underhand grip on a seated cable row.",
+            steps: ["Extend arms comfortably.", "Pull toward your lower ribs.", "Return slowly."],
+            cues: "Keep your torso steady.",
+            mistakes: ["Swinging backward.", "Shrugging.", "Using excessive weight."],
+            alternative: "Seated cable row."
+        }, {
+            id: "cable-lateral",
+            name: "Single-Arm Cable Lateral Raise",
+            muscle: "Shoulders",
+            secondary: "Side delts",
+            equipment: "Cable",
+            type: "Isolation",
+            region: "Side delts",
+            beginner: [2, "12–15", 60],
+            intermediate: [3, "12–15", 60],
+            advanced: [3, "12–20", 60],
+            strength: [2, "10–12", 75],
+            fitness: [2, "12–15", 60],
+            setup: "Stand beside a low cable attachment.",
+            steps: ["Hold the handle with the outside hand.", "Raise your arm sideways.", "Lower slowly."],
+            cues: "Use a controlled range.",
+            mistakes: ["Swinging.", "Shrugging.", "Using excessive weight."],
+            alternative: "Dumbbell lateral raise."
+        }, {
+            id: "cable-curl",
+            name: "Cable Biceps Curl",
+            muscle: "Biceps",
+            secondary: "Brachialis, forearms",
+            equipment: "Cable",
+            type: "Isolation",
+            region: "Biceps",
+            beginner: [2, "10–12", 60],
+            intermediate: [3, "10–12", 75],
+            advanced: [3, "8–12", 75],
+            strength: [3, "8–10", 90],
+            fitness: [2, "12–15", 60],
+            setup: "Attach a straight bar to a low cable.",
+            steps: ["Keep elbows near your sides.", "Curl the handle upward.", "Lower slowly."],
+            cues: "Avoid torso movement.",
+            mistakes: ["Swinging.", "Moving elbows excessively.", "Dropping the weight."],
+            alternative: "EZ-bar curl."
+        }, {
+            id: "reverse-pushdown",
+            name: "Reverse-Grip Triceps Pushdown",
+            muscle: "Triceps",
+            secondary: "Forearms",
+            equipment: "Cable",
+            type: "Isolation",
+            region: "Medial triceps",
+            beginner: [2, "12–15", 60],
+            intermediate: [3, "10–15", 60],
+            advanced: [3, "10–15", 75],
+            strength: [3, "8–12", 90],
+            fitness: [2, "12–15", 60],
+            setup: "Use an underhand grip on a high cable attachment.",
+            steps: ["Keep elbows close to your sides.", "Extend your elbows downward.", "Return slowly."],
+            cues: "Use a light manageable load.",
+            mistakes: ["Moving upper arms excessively.", "Leaning forward.", "Using momentum."],
+            alternative: "Standard cable pushdown."
+        }, {
+            id: "seated-calf",
+            name: "Seated Calf Raise",
+            muscle: "Calves",
+            secondary: "Soleus",
+            equipment: "Machine",
+            type: "Isolation",
+            region: "Soleus",
+            beginner: [2, "12–15", 60],
+            intermediate: [3, "12–15", 60],
+            advanced: [4, "12–20", 60],
+            strength: [3, "8–12", 75],
+            fitness: [2, "12–15", 60],
+            setup: "Sit at a calf raise machine with knees bent and feet supported.",
+            steps: ["Lower heels comfortably.", "Raise heels upward.", "Pause and lower slowly."],
+            cues: "Avoid bouncing.",
+            mistakes: ["Partial repetitions.", "Rushing.", "Using excessive weight."],
+            alternative: "Seated dumbbell calf raise."
+        }, {
+            id: "cable-wrist-extension",
+            name: "Cable Wrist Extension",
+            muscle: "Forearms",
+            secondary: "Wrist extensors",
+            equipment: "Cable",
+            type: "Isolation",
+            region: "Wrist extensors",
+            beginner: [2, "12–15", 45],
+            intermediate: [2, "12–15", 45],
+            advanced: [3, "12–20", 45],
+            strength: [2, "10–12", 60],
+            fitness: [2, "12–15", 45],
+            setup: "Use a low cable and support your forearm.",
+            steps: ["Hold the handle comfortably.", "Extend your wrist upward.", "Return slowly."],
+            cues: "Move only your wrist.",
+            mistakes: ["Moving the forearm.", "Using excessive weight.", "Forcing the wrist."],
+            alternative: "Light dumbbell wrist extension."
+        }];
+
+        exercises.push(...extraExercises);
+
+        /* Regional labels for existing exercises */
+
+        const exerciseRegions = {
+            "bench": "Middle chest",
+            "db-flat": "Middle chest",
+            "machine-chest": "Middle chest",
+            "incline-db": "Upper chest",
+            "low-high-fly": "Upper chest",
+            "cable-fly": "Chest isolation",
+            "pec-deck": "Chest isolation",
+            "pushup": "Middle chest",
+
+            "lat-pulldown": "Lats",
+            "pullup": "Lats",
+            "straight-pulldown": "Lats",
+            "seated-row": "Mid-back",
+            "chest-row": "Mid-back",
+            "db-row": "Lats and mid-back",
+            "barbell-row": "Mid-back",
+            "tbar-row": "Mid-back",
+            "reverse-grip-row": "Mid-back",
+            "facepull": "Upper back",
+
+            "ohp": "Front delts",
+            "db-shoulder": "Front delts",
+            "front-raise": "Front delts",
+            "lateral-raise": "Side delts",
+            "cable-lateral": "Side delts",
+            "rear-delt": "Rear delts",
+
+            "ez-curl": "Biceps",
+            "db-curl": "Biceps",
+            "preacher": "Biceps short-head emphasis",
+            "cable-curl": "Biceps",
+            "hammer": "Brachialis and brachioradialis",
+
+            "overhead-triceps": "Long head",
+            "skullcrusher": "Long head",
+            "triceps-pushdown": "Lateral and medial heads",
+            "reverse-pushdown": "Medial head",
+            "close-pushup": "Overall triceps",
+
+            "squat": "Quadriceps",
+            "leg-press": "Quadriceps",
+            "goblet": "Quadriceps",
+            "leg-extension": "Quadriceps",
+            "split-squat": "Quadriceps and glutes",
+
+            "rdl": "Hamstrings",
+            "leg-curl": "Hamstrings",
+
+            "hip-thrust": "Glutes",
+            "calf-raise": "Gastrocnemius",
+            "seated-calf": "Soleus",
+
+            "plank": "Core stability",
+            "cable-crunch": "Abdominal flexion",
+            "deadbug": "Deep core stability",
+            "reverse-crunch": "Lower abdominal emphasis",
+
+            "wrist-curl": "Wrist flexors",
+            "reverse-curl": "Brachioradialis",
+            "cable-wrist-extension": "Wrist extensors"
+        };
+
+        /* Exercise aliases help searches find the movement by common names. */
+        const aliases = {
+            "chest-row": "supported row dumbbell incline row",
+            "seated-row": "cable row close grip row",
+            "db-row": "single arm row one arm row",
+            "barbell-row": "bent over row barbell row",
+            "lat-pulldown": "lat pull down pulldown",
+            "ohp": "military press overhead barbell press",
+            "db-shoulder": "dumbbell overhead press",
+            "rdl": "stiff leg hinge romanian dead lift",
+            "leg-curl": "hamstring curl seated curl",
+            "leg-extension": "quad extension",
+            "hip-thrust": "hip thrust glute drive",
+            "reverse-crunch": "lower abs",
+            "cable-crunch": "ab crunch",
+            "facepull": "face pull rope pull",
+            "triceps-pushdown": "tricep pushdown rope pushdown",
+            "overhead-triceps": "overhead tricep extension",
+            "wrist-curl": "forearm flexion",
+            "reverse-curl": "forearm curl"
+        };
+
+        const muscleGroups = [
+            "All", "Chest", "Back", "Shoulders", "Biceps", "Triceps",
+            "Forearms", "Quadriceps", "Hamstrings", "Glutes", "Calves", "Core"
+        ];
+
+        let activeMuscle = "All";
+        let activeDayIndex = 0;
+        let currentSchedule = [];
+        let currentExercises = [];
+        let lastFocusedElement = null;
+
+        const $ = id => document.getElementById(id);
+
+        function getPrescription(exercise, level, goal) {
+            let base = exercise[level] || exercise.intermediate;
+            let sets = base[0];
+            let reps = base[1];
+            let rest = base[2];
+
+            if (goal === "strength" && exercise.strength) {
+                sets = exercise.strength[0];
+                reps = exercise.strength[1];
+                rest = exercise.strength[2];
+            } else if (goal === "fitness" && exercise.fitness) {
+                sets = exercise.fitness[0];
+                reps = exercise.fitness[1];
+                rest = exercise.fitness[2];
+            }
+
+            if (level === "beginner" && goal !== "strength") {
+                sets = Math.min(sets, 3);
+            }
+
+            return {
+                sets,
+                reps,
+                rest
+            };
+        }
+
+        function findExercise(id) {
+            return exercises.find(exercise => exercise.id === id);
+        }
+
+        function getDayMuscles(day) {
+            return day.muscles.join(" + ");
+        }
+
+        /* The splits assign specific exercises to each training day. */
+
+        function makeSchedule(days, level, goal) {
+
+            const plans = {
+                3: [{
+                    title: "Full Body A",
+                    muscles: ["Chest", "Back", "Quadriceps", "Core"],
+                    ids: ["goblet", "bench", "lat-pulldown", "leg-curl", "plank"]
+                }, {
+                    title: "Full Body B",
+                    muscles: ["Back", "Shoulders", "Glutes", "Arms"],
+                    ids: ["rdl", "seated-row", "db-shoulder", "db-curl", "overhead-triceps"]
+                }, {
+                    title: "Full Body C",
+                    muscles: ["Quadriceps", "Chest", "Back", "Core"],
+                    ids: ["leg-press", "incline-db", "chest-row", "calf-raise", "deadbug"]
+                }],
+
+                4: [{
+                    title: "Upper Body A",
+                    muscles: ["Chest", "Back", "Shoulders", "Arms"],
+                    ids: ["bench", "incline-db", "lat-pulldown", "seated-row", "lateral-raise", "triceps-pushdown"]
+                }, {
+                    title: "Lower Body A",
+                    muscles: ["Quadriceps", "Hamstrings", "Glutes", "Calves"],
+                    ids: ["squat", "rdl", "leg-extension", "leg-curl", "calf-raise"]
+                }, {
+                    title: "Upper Body B",
+                    muscles: ["Back", "Chest", "Shoulders", "Arms"],
+                    ids: ["chest-row", "decline-chest", "tbar-row", "db-shoulder", "rear-delt", "hammer", "overhead-triceps"]
+                }, {
+                    title: "Lower Body B + Core",
+                    muscles: ["Quadriceps", "Glutes", "Hamstrings", "Core"],
+                    ids: ["leg-press", "split-squat", "hip-thrust", "seated-calf", "cable-crunch", "deadbug"]
+                }],
+
+                5: [{
+                    title: "Chest + Triceps",
+                    muscles: ["Chest", "Triceps"],
+                    ids: ["incline-db", "bench", "decline-chest", "cable-fly", "high-low-fly", "triceps-pushdown", "overhead-triceps", "reverse-pushdown"]
+                }, {
+                    title: "Back + Biceps",
+                    muscles: ["Back", "Biceps"],
+                    ids: ["lat-pulldown", "barbell-row", "chest-row", "tbar-row", "straight-pulldown", "ez-curl", "hammer", "preacher"]
+                }, {
+                    title: "Legs + Core",
+                    muscles: ["Quadriceps", "Hamstrings", "Glutes", "Calves", "Core"],
+                    ids: ["squat", "leg-press", "split-squat", "rdl", "leg-curl", "hip-thrust", "calf-raise", "seated-calf", "plank"]
+                }, {
+                    title: "Shoulders + Arms",
+                    muscles: ["Shoulders", "Biceps", "Triceps", "Forearms"],
+                    ids: ["db-shoulder", "lateral-raise", "cable-lateral", "rear-delt", "front-raise", "cable-curl", "overhead-triceps", "reverse-curl", "wrist-curl"]
+                }, {
+                    title: "Upper Body",
+                    muscles: ["Chest", "Back", "Shoulders"],
+                    ids: ["low-high-fly", "machine-chest", "pushup", "pullup", "reverse-grip-row", "facepull", "cable-crunch"]
+                }],
+
+                6: [{
+                    title: "Push A",
+                    muscles: ["Chest", "Shoulders", "Triceps"],
+                    ids: ["bench", "incline-db", "cable-fly", "db-shoulder", "lateral-raise", "triceps-pushdown", "overhead-triceps"]
+                }, {
+                    title: "Pull A",
+                    muscles: ["Back", "Biceps", "Forearms"],
+                    ids: ["lat-pulldown", "barbell-row", "chest-row", "ez-curl", "hammer", "reverse-curl"]
+                }, {
+                    title: "Legs A",
+                    muscles: ["Quadriceps", "Hamstrings", "Glutes", "Calves"],
+                    ids: ["squat", "rdl", "leg-extension", "leg-curl", "calf-raise", "hip-thrust"]
+                }, {
+                    title: "Push B",
+                    muscles: ["Chest", "Shoulders", "Triceps"],
+                    ids: ["decline-chest", "machine-chest", "high-low-fly", "cable-lateral", "rear-delt", "reverse-pushdown", "overhead-triceps"]
+                }, {
+                    title: "Pull B",
+                    muscles: ["Back", "Biceps", "Forearms"],
+                    ids: ["pullup", "seated-row", "tbar-row", "straight-pulldown", "facepull", "preacher", "cable-curl", "cable-wrist-extension"]
+                }, {
+                    title: "Legs B + Core",
+                    muscles: ["Quadriceps", "Glutes", "Hamstrings", "Calves", "Core"],
+                    ids: ["leg-press", "split-squat", "hip-thrust", "leg-curl", "seated-calf", "cable-crunch", "deadbug", "reverse-crunch"]
+                }]
+            };
+
+            const chosen = plans[days].map(day => ({
+                ...day,
+                ids: [...day.ids]
+            }));
+
+
+
+
+
+            return chosen.map((day, index) => ({
+                ...day,
+                name: `Day ${index+1}`,
+                restNote: "Rest between demanding sets and maintain controlled technique."
+            }));
+        }
+
+
+        function renderSchedule() {
+            const level = $("level").value;
+            const days = Number($("days").value);
+            const goal = $("goal").value;
+
+            currentSchedule = makeSchedule(days, level, goal);
+            activeDayIndex = Math.min(activeDayIndex, currentSchedule.length - 1);
+
+            $("statDays").textContent = days;
+            $("statGoal").textContent = goal === "muscle" ? "Growth" :
+                goal === "strength" ? "Strength" : "Fitness";
+
+            $("dayList").innerHTML = currentSchedule.map((day, index) => `
+        <button class="day-button ${index === activeDayIndex ? "active" : ""}"
+                data-day="${index}" aria-pressed="${index === activeDayIndex}">
+            <strong>${day.name} · ${day.title}</strong>
+            <span>${getDayMuscles(day)}</span>
+        </button>
+    `).join("");
+
+            $("dayList").querySelectorAll("[data-day]").forEach(button => {
+                button.addEventListener("click", () => {
+                    activeDayIndex = Number(button.dataset.day);
+                    renderSchedule();
+                });
+            });
+
+            renderDay();
+        }
+
+        function renderDay() {
+            const day = currentSchedule[activeDayIndex];
+            if (!day) return;
+
+            const level = $("level").value;
+            const goal = $("goal").value;
+            const dayExercises = day.ids.map(findExercise).filter(Boolean);
+
+            $("statExercises").textContent = dayExercises.length;
+
+            $("dayContent").innerHTML = `
+        <div class="day-top">
+            <div>
+                <div class="kicker">${day.name} / Workout session</div>
+                <h3>${day.title}</h3>
+                <p>Focus: ${getDayMuscles(day)}</p>
+            </div>
+            <span class="pill">${dayExercises.length} movements</span>
+        </div>
+
+        <div class="notice" style="margin-bottom:16px">
+            <strong>Session guide:</strong> Warm up for 5–10 minutes and perform
+            a few lighter practice sets before your first challenging compound lift.
+            Listed working sets do not include warm-up sets.
+        </div>
+
+        <div class="exercise-list">
+            ${dayExercises.map((exercise, index) => {
+                const prescription = getPrescription(exercise, level, goal);
+                return `
+                    <article class="exercise-card">
+                        <div class="exercise-main">
+                            <div class="exercise-title-wrap">
+                                <div class="exercise-number">${String(index + 1).padStart(2,"0")}</div>
+                                <div>
+                                    <h4>${exercise.name}</h4>
+                                    <p>
+    ${exercise.muscle} · 
+    <strong style="color:var(--green)">
+        ${exercise.region || exerciseRegions[exercise.id] || "General target"}
+    </strong>
+    · ${exercise.secondary}
+</p>
+                                </div>
+                            </div>
+                            <span class="pill">${exercise.type}</span>
+                        </div>
+
+                        <div class="exercise-metrics">
+                            <div class="metric"><strong>${prescription.sets}</strong><span>Working sets</span></div>
+                            <div class="metric"><strong>${prescription.reps}</strong><span>Repetitions / duration</span></div>
+                            <div class="metric"><strong>${prescription.rest}s</strong><span>Rest between sets</span></div>
+                        </div>
+
+                        <div class="exercise-actions">
+                            <button class="text-btn" data-details="${exercise.id}">Technique & common mistakes ↗</button>
+                            <button class="text-btn" data-library="${exercise.id}">View in library ↗</button>
+                        </div>
+                    </article>
+                `;
+            }).join("")}
+        </div>
+
+        <div class="notice" style="margin-top:15px">
+            <strong>Progression:</strong> When you can complete the top end of the rep
+            range with consistent technique across your sets, consider a small increase
+            in resistance. Do not increase weight at the expense of control.
+        </div>
+    `;
+
+    $("dayContent").querySelectorAll("[data-details]").forEach(button => {
+        button.addEventListener("click", () => openExercise(button.dataset.details));
+    });
+
+    $("dayContent").querySelectorAll("[data-library]").forEach(button => {
+        button.addEventListener("click", () => {
+            const exercise = findExercise(button.dataset.library);
+            if (!exercise) return;
+            $("searchInput").value = exercise.name;
+            activeMuscle = "All";
+            renderFilters();
+            renderLibrary();
+            $("library").scrollIntoView({behavior:"smooth"});
+        });
+    });
+}
+
+function renderFilters() {
+    $("muscleFilters").innerHTML = muscleGroups.map(muscle => `
+        <button class="filter-btn ${activeMuscle === muscle ? "active" : ""}"
+                data-muscle="${muscle}" aria-pressed="${activeMuscle === muscle}">
+            ${muscle}
+        </button>
+    `).join("");
+
+    $("muscleFilters").querySelectorAll("[data-muscle]").forEach(button => {
+        button.addEventListener("click", () => {
+            activeMuscle = button.dataset.muscle;
+            renderFilters();
+            renderLibrary();
+        });
+    });
+}
+
+function matchesEquipment(exercise, filter) {
+    if (filter === "all") return true;
+    if (filter === "Other") {
+        return !["Barbell","Dumbbell","Cable","Machine","Bodyweight"].includes(exercise.equipment);
+    }
+    return exercise.equipment === filter;
+}
+
+function renderLibrary() {
+    const query = $("searchInput").value.trim().toLowerCase();
+    const equipment = $("equipmentFilter").value;
+
+    const filtered = exercises.filter(exercise => {
+        const searchable = [
+            exercise.name, exercise.muscle, exercise.secondary,
+            exercise.equipment, exercise.type,
+            exercise.setup, aliases[exercise.id] || ""
+        ].join(" ").toLowerCase();
+
+        const matchesQuery = !query || searchable.includes(query);
+        const matchesMuscle = activeMuscle === "All" ||
+            exercise.muscle === activeMuscle ||
+            exercise.secondary.toLowerCase().includes(activeMuscle.toLowerCase());
+        return matchesQuery && matchesMuscle && matchesEquipment(exercise, equipment);
+    });
+
+    $("libraryCount").textContent = `${filtered.length} exercise${filtered.length === 1 ? "" : "s"}`;
+
+    if (!filtered.length) {
+        $("libraryGrid").innerHTML = `
+            <div class="no-results">
+                No matching exercises. Try another name or choose a different muscle group.
+            </div>`;
+        return;
+    }
+
+    $("libraryGrid").innerHTML = filtered.map(exercise => `
+        <article class="library-card">
+            <span class="tag">${exercise.muscle}</span>
+            <h3>${exercise.name}</h3>
+            <p><strong>Equipment:</strong> ${exercise.equipment}</p>
+            <p><strong>Target region:</strong>
+${exercise.region || exerciseRegions[exercise.id] || "General target"}</p>
+<p><strong>Also trains:</strong> ${exercise.secondary}</p>
+            <p><strong>Category:</strong> ${exercise.type}</p>
+            <button class="primary-btn" data-open="${exercise.id}">Open full guide ↗</button>
+        </article>
+    `).join("");
+
+    $("libraryGrid").querySelectorAll("[data-open]").forEach(button => {
+        button.addEventListener("click", () => openExercise(button.dataset.open));
+    });
+}
+
+function detailMarkup(exercise) {
+    return `
+        <div class="exercise-metrics">
+            <div class="metric"><strong>${exercise.muscle}</strong><span>Main target</span></div>
+            <div class="metric"><strong>${exercise.equipment}</strong><span>Equipment</span></div>
+            <div class="metric"><strong>${exercise.type}</strong><span>Movement type</span></div>
+        </div>
+
+        <p style="color:var(--muted);font-size:12px">
+            <strong style="color:var(--text)">Secondary muscles:</strong>
+            ${exercise.secondary}
+        </p>
+
+        <div class="detail-grid" style="margin-top:18px">
+            <div class="detail-block">
+                <h5>01 / Setup</h5>
+                <p>${exercise.setup}</p>
+            </div>
+            <div class="detail-block">
+                <h5>02 / Technique cues</h5>
+                <p>${exercise.cues}</p>
+            </div>
+            <div class="detail-block">
+                <h5>03 / Step-by-step execution</h5>
+                <ol>
+                    ${exercise.steps.map(step => `<li>${step}</li>`).join("")}
+                </ol>
+            </div>
+            <div class="detail-block">
+                <h5>04 / Common mistakes</h5>
+                <ul>
+                    ${exercise.mistakes.map(mistake => `<li>${mistake}</li>`).join("")}
+                </ul>
+            </div>
+        </div>
+
+        <div class="notice" style="margin-top:16px">
+            <strong>Alternative:</strong> ${exercise.alternative}
+        </div>
+
+        <div style="margin-top:17px">
+            <h3 style="font-size:14px">Suggested prescription for your plan</h3>
+            <div class="exercise-metrics">
+                ${["beginner","intermediate","advanced"].map(level => {
+                    const p = getPrescription(exercise, level, $("goal").value);
+                    return `<div class="metric">
+                        <strong>${p.sets} × ${p.reps}</strong>
+                        <span>${level[0].toUpperCase() + level.slice(1)} · ${p.rest}s rest</span>
+                    </div>`;
+                }).join("")}
+            </div>
+        </div>
+    `;
+}
+
+function openExercise(id) {
+    const exercise = findExercise(id);
+    if (!exercise) return;
+
+    lastFocusedElement = document.activeElement;
+    $("modalTitle").textContent = exercise.name;
+    $("modalContent").innerHTML = detailMarkup(exercise);
+    $("exerciseModal").classList.add("show");
+    $("closeModal").focus();
+}
+
+function closeExercise() {
+    $("exerciseModal").classList.remove("show");
+    if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+        lastFocusedElement.focus();
+    }
+}
+
+$("generateBtn").addEventListener("click", () => {
+    activeDayIndex = 0;
+    renderSchedule();
+});
+
+["level","days","goal"].forEach(id => {
+    $(id).addEventListener("change", () => {
+        activeDayIndex = 0;
+        renderSchedule();
+    });
+});
+
+$("searchInput").addEventListener("input", renderLibrary);
+$("equipmentFilter").addEventListener("change", renderLibrary);
+$("closeModal").addEventListener("click", closeExercise);
+
+$("exerciseModal").addEventListener("click", event => {
+    if (event.target === $("exerciseModal")) closeExercise();
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && $("exerciseModal").classList.contains("show")) {
+        closeExercise();
+    }
+});
+
+/* Initial page setup */
+renderSchedule();
+renderFilters();
+renderLibrary();
+
+/* Smooth navigation to other local HTML pages */
+document.querySelectorAll('a[href$=".html"]').forEach(link => {
+    link.addEventListener("click", async function(event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey ||
+            event.altKey || event.button !== 0) return;
+
+        event.preventDefault();
+        const destination = this.href;
+
+        const animation = document.body.animate(
+            [
+                {opacity:1, transform:"translateY(0)"},
+                {opacity:0, transform:"translateY(10px)"}
+            ],
+            {duration:280, easing:"ease-in-out", fill:"forwards"}
+        );
+
+        try {
+            await animation.finished;
+        } finally {
+            window.location.href = destination;
+        }
+    });
+});
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHYSIQAI | Diet Planner</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+        
+        body {
+            background: #0b0f0c;
+            color: #f4f7f2;
+            font-family: Arial, sans-serif
+        }
+        
+        nav {
+            padding: 22px 7%;
+            border-bottom: 1px solid #293129;
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+        
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #b7f36b
+        }
+        
+        nav a {
+            color: #b7f36b;
+            text-decoration: none
+        }
+        
+        main {
+            max-width: 950px;
+            margin: auto;
+            padding: 45px 20px
+        }
+        
+        .tag {
+            color: #b7f36b;
+            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: bold
+        }
+        
+        h1 {
+            font-size: 38px;
+            margin: 15px 0
+        }
+        
+        .intro {
+            color: #a6afa4;
+            line-height: 1.7;
+            margin-bottom: 30px
+        }
+        
+        .panel {
+            background: #141a15;
+            border: 1px solid #293129;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 22px
+        }
+        
+        h2 {
+            font-size: 21px;
+            margin-bottom: 22px
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px
+        }
+        
+        label {
+            display: block;
+            font-size: 13px;
+            color: #c6cec3;
+            margin-bottom: 8px
+        }
+        
+        input,
+        select {
+            width: 100%;
+            padding: 13px;
+            background: #0b0f0c;
+            border: 1px solid #394238;
+            border-radius: 8px;
+            color: white;
+            font-size: 15px
+        }
+        
+        button {
+            background: #b7f36b;
+            color: #10170c;
+            border: 0;
+            padding: 15px 22px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            font-size: 15px
+        }
+        
+        button:hover {
+            background: #c8ff88
+        }
+        
+        .results {
+            display: none
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px
+        }
+        
+        .stat {
+            background: #202920;
+            padding: 17px;
+            border-radius: 10px
+        }
+        
+        .stat small {
+            color: #a6afa4
+        }
+        
+        .stat h3 {
+            color: #b7f36b;
+            font-size: 24px;
+            margin-top: 9px
+        }
+        
+        .note {
+            font-size: 12px;
+            color: #9da79a;
+            line-height: 1.6;
+            margin-top: 16px
+        }
+        
+        .meal {
+            padding: 15px 0;
+            border-bottom: 1px solid #30382f;
+            line-height: 1.7
+        }
+        
+        .meal:last-child {
+            border: 0
+        }
+        
+        .meal strong {
+            color: #b7f36b
+        }
+        
+        @media(max-width:600px) {
+            .grid,
+            .stats {
+                grid-template-columns: 1fr
+            }
+            h1 {
+                font-size: 31px
+            }
+            main {
+                padding: 30px 15px
+            }
+        }
+        /* Smooth entrance animation */
+        
+        @keyframes page-enter {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        body {
+            animation: page-enter 0.45s ease-out both;
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            body {
+                animation: none;
+            }
+        }
+        
+        body {
+            transition: opacity 0.28s ease, transform 0.28s ease;
+        }
+        
+        body.page-leaving {
+            opacity: 0;
+            transform: translateY(8px);
+            pointer-events: none;
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            body {
+                transition: none;
+            }
+        }
+        /* Smooth transition when leaving the diet page */
+        
+        body {
+            transition: opacity 0.28s ease, transform 0.28s ease;
+        }
+        
+        body.page-leaving {
+            animation: none;
+            opacity: 0;
+            transform: translateY(8px);
+            pointer-events: none;
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            body {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="logo">PHYSIQAI.</div>
+        <a href="index.html">← Back to Home</a>
+    </nav>
+
+    <main>
+        <div class="tag">PERSONALIZED NUTRITION</div>
+        <h1>AI Diet Planner 🥗</h1>
+        <p class="intro">
+            Enter your details to estimate your daily energy needs and macronutrients. Get a sample meal plan to help organize your nutrition.
+        </p>
+
+        <section class="panel">
+            <h2>Your Profile</h2>
+
+            <form id="dietForm">
+                <div class="grid">
+                    <div>
+                        <label for="age">Age (years)</label>
+                        <input id="age" type="number" min="18" max="100" value="22" required>
+                    </div>
+
+                    <div>
+                        <label for="sex">Sex used for calorie equation</label>
+                        <select id="sex">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+                    </div>
+
+                    <div>
+                        <label for="height">Height (cm)</label>
+                        <input id="height" type="number" min="100" max="250" value="170" required>
+                    </div>
+
+                    <div>
+                        <label for="weight">Weight (kg)</label>
+                        <input id="weight" type="number" min="25" max="300" step="0.1" value="65" required>
+                    </div>
+
+                    <div>
+                        <label for="activity">Activity Level</label>
+                        <select id="activity">
+            <option value="1.2">Sedentary — little exercise</option>
+            <option value="1.375">Lightly active — 1–3 days/week</option>
+            <option value="1.55" selected>Moderately active — 3–5 days/week</option>
+            <option value="1.725">Very active — 6–7 days/week</option>
+          </select>
+                    </div>
+
+                    <div>
+                        <label for="goal">Fitness Goal</label>
+                        <select id="goal">
+            <option value="maintain">Maintain weight</option>
+            <option value="gain">Muscle gain</option>
+            <option value="lose">Fat loss</option>
+          </select>
+                    </div>
+
+                    <div>
+                        <label for="food">Food Preference</label>
+                        <select id="food">
+            <option value="veg">Vegetarian</option>
+            <option value="nonveg">Non-vegetarian</option>
+            <option value="vegan">Vegan</option>
+          </select>
+                    </div>
+                </div>
+
+                <button type="submit">Calculate My Nutrition →</button>
+            </form>
+        </section>
+
+        <section class="panel results" id="results" aria-live="polite">
+            <div class="tag">YOUR ESTIMATES</div>
+            <h2 style="margin-top:12px">Daily Nutrition Targets</h2>
+
+            <div class="stats">
+                <div class="stat">
+                    <small>Calories / day</small>
+                    <h3 id="calories">--</h3>
+                </div>
+                <div class="stat">
+                    <small>Protein / day</small>
+                    <h3 id="protein">--</h3>
+                </div>
+                <div class="stat">
+                    <small>Carbs / day</small>
+                    <h3 id="carbs">--</h3>
+                </div>
+                <div class="stat">
+                    <small>Fats / day</small>
+                    <h3 id="fats">--</h3>
+                </div>
+                <div class="stat">
+                    <small>BMI (screening)</small>
+                    <h3 id="bmi">--</h3>
+                </div>
+                <div class="stat">
+                    <small>Estimated maintenance</small>
+                    <h3 id="maintenance">--</h3>
+                </div>
+            </div>
+
+            <p class="note" id="explanation"></p>
+        </section>
+
+        <section class="panel results" id="mealPanel">
+            <div class="tag">SAMPLE MENU</div>
+            <h2 style="margin-top:12px">Example Indian Meal Plan</h2>
+            <div id="meals"></div>
+            <p class="note">
+                Meals are examples, not a precise nutrient prescription. Portion sizes and actual nutrition vary by ingredients and preparation.
+            </p>
+        </section>
+    </main>
+
+    <script>
+        const form = document.getElementById("dietForm");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const age = Number(document.getElementById("age").value);
+            const sex = document.getElementById("sex").value;
+            const height = Number(document.getElementById("height").value);
+            const weight = Number(document.getElementById("weight").value);
+            const activity = Number(document.getElementById("activity").value);
+            const goal = document.getElementById("goal").value;
+            const food = document.getElementById("food").value;
+
+            if (!form.reportValidity()) return;
+            if (age < 18 || age > 100 || height < 100 || height > 250 ||
+                weight < 25 || weight > 300) {
+                alert("Please enter valid profile details.");
+                return;
+            }
+
+            // Mifflin-St Jeor equation: adult resting energy estimate.
+            const bmr = 10 * weight + 6.25 * height - 5 * age +
+                (sex === "male" ? 5 : -161);
+
+            const maintenance = Math.round(bmr * activity);
+
+            // Illustrative adjustments, not guaranteed individual requirements.
+            let calories = maintenance;
+            if (goal === "gain") calories += 200;
+            if (goal === "lose") calories -= 300;
+
+            // Protein target: 1.6 g/kg for the sample fitness calculation.
+            const protein = Math.round(weight * 1.6);
+            const fats = Math.round((calories * 0.27) / 9);
+            const carbs = Math.max(0, Math.round(
+                (calories - protein * 4 - fats * 9) / 4
+            ));
+
+            const bmi = (weight / ((height / 100) ** 2)).toFixed(1);
+
+            document.getElementById("calories").textContent =
+                calories.toLocaleString("en-IN") + " kcal";
+            document.getElementById("protein").textContent = protein + " g";
+            document.getElementById("carbs").textContent = carbs + " g";
+            document.getElementById("fats").textContent = fats + " g";
+            document.getElementById("bmi").textContent = bmi;
+            document.getElementById("maintenance").textContent =
+                maintenance.toLocaleString("en-IN") + " kcal";
+
+            document.getElementById("explanation").textContent =
+                "Your maintenance estimate uses the Mifflin-St Jeor equation and " +
+                "an activity multiplier. The selected goal changes the calorie estimate. " +
+                "Macros are approximate planning targets. Actual needs vary, and BMI " +
+                "is only a screening measure, not a diagnosis.";
+
+            const mealPlans = {
+                veg: {
+                    maintain: [
+                        ["Breakfast", "1 bowl vegetable poha with peanuts + 1 cup milk + 1 banana."],
+                        ["Lunch", "Rice (1–1½ cups) + dal (1 cup) + paneer (1 serving) + vegetables."],
+                        ["Evening Snack", "1 cup curd + 1 seasonal fruit + a few almonds."],
+                        ["Dinner", "2 rotis + 1 cup rajma + mixed vegetables."]
+                    ],
+                    gain: [
+                        ["Breakfast", "1 bowl oats with milk + banana + nuts + 1 serving paneer."],
+                        ["Lunch", "Rice (1½ cups) + dal + paneer curry + vegetables + curd."],
+                        ["Evening Snack", "Banana smoothie with milk + peanut butter sandwich."],
+                        ["Dinner", "2–3 rotis + rajma or chole + vegetables + curd."]
+                    ],
+                    lose: [
+                        ["Breakfast", "Vegetable poha with peanuts + milk + fruit."],
+                        ["Lunch", "Rice or roti + dal + paneer + plenty of vegetables."],
+                        ["Evening Snack", "Curd with fruit and nuts."],
+                        ["Dinner", "Roti + chana or rajma + vegetables."]
+                    ]
+                },
+
+                nonveg: {
+                    maintain: [
+                        ["Breakfast", "2 eggs + 2 slices whole-grain toast + banana + milk."],
+                        ["Lunch", "Rice + chicken curry (1 serving) + dal + vegetables."],
+                        ["Evening Snack", "Curd + fruit + handful of nuts."],
+                        ["Dinner", "2 rotis + egg bhurji + vegetables."]
+                    ],
+                    gain: [
+                        ["Breakfast", "3 eggs + toast + banana + milk."],
+                        ["Lunch", "Rice + chicken (1 generous serving) + dal + vegetables + curd."],
+                        ["Evening Snack", "Milk banana smoothie + peanut butter sandwich."],
+                        ["Dinner", "2–3 rotis + chicken or egg curry + vegetables."]
+                    ],
+                    lose: [
+                        ["Breakfast", "Egg omelette + whole-grain toast + fruit."],
+                        ["Lunch", "Rice or roti + chicken or fish + dal + vegetables."],
+                        ["Evening Snack", "Curd + fruit + nuts."],
+                        ["Dinner", "Roti + egg curry + vegetables."]
+                    ]
+                },
+
+                vegan: {
+                    maintain: [
+                        ["Breakfast", "Oats with fortified soy milk + banana + seeds."],
+                        ["Lunch", "Rice + dal + tofu + mixed vegetables."],
+                        ["Evening Snack", "Roasted chana + fruit."],
+                        ["Dinner", "2 rotis + rajma + vegetables."]
+                    ],
+                    gain: [
+                        ["Breakfast", "Oats with soy milk + banana + peanut butter + seeds."],
+                        ["Lunch", "Rice + dal + tofu curry + vegetables."],
+                        ["Evening Snack", "Banana smoothie with fortified soy milk + nuts."],
+                        ["Dinner", "2–3 rotis + chickpeas + tofu + vegetables."]
+                    ],
+                    lose: [
+                        ["Breakfast", "Oats with soy milk + banana + seeds."],
+                        ["Lunch", "Rice or roti + dal + tofu + vegetables."],
+                        ["Evening Snack", "Roasted chana + fruit."],
+                        ["Dinner", "Roti + rajma or chickpeas + vegetables."]
+                    ]
+                }
+            };
+
+            let selectedMeals = mealPlans[food][goal];
+
+            if (activity >= 1.725) {
+                selectedMeals = [
+                    ...selectedMeals, ["Extra Snack", food === "nonveg" ?
+                        "Milk or curd with a banana and nuts." :
+                        food === "vegan" ?
+                        "Fortified soy milk smoothie with banana and nuts." :
+                        "Milk smoothie with banana and nuts."
+                    ]
+                ];
+            }
+
+            document.getElementById("meals").innerHTML = selectedMeals
+                .map(meal => `<div class="meal"><strong>${meal[0]}</strong><br>${meal[1]}</div>`)
+                .join("");
+            document.getElementById("results").style.display = "block";
+            document.getElementById("mealPanel").style.display = "block";
+
+            document.getElementById("results").scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        });
+
+
+        document.querySelectorAll('a[href$=".html"]').forEach(link => {
+            link.addEventListener('click', async function(event) {
+                if (
+                    event.ctrlKey || event.metaKey || event.shiftKey ||
+                    event.altKey || event.button !== 0
+                ) return;
+
+                event.preventDefault();
+
+                const destination = this.href;
+
+                const animation = document.body.animate(
+                    [{
+                        opacity: 1,
+                        transform: 'translateY(0)'
+                    }, {
+                        opacity: 0,
+                        transform: 'translateY(12px)'
+                    }], {
+                        duration: 350,
+                        easing: 'ease-in-out',
+                        fill: 'forwards'
+                    }
+                );
+
+                await animation.finished;
+                window.location.href = destination;
+            });
+        });
+    </script>
+</body>
+
+</html>
